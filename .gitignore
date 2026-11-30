@@ -23,3 +23,6 @@ AGENTS.md
 
 # JetBrains IDE project files
 .idea/
+
+# Project3 scratch/generated artifacts
+Project3/tmp/
