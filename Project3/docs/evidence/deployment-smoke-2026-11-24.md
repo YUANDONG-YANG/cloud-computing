@@ -1,5 +1,13 @@
 # Azure deployment smoke check — 2026-11-24
 
+This is the contemporaneous record of the 2026-11-24 checks, not a claim about
+later configuration changes. At that check, Google and GitHub OAuth were not
+exercised. The team has since confirmed that Google OAuth is configured; a
+successful deployed OAuth round trip is not documented by this smoke record.
+Screenshots were captured and indexed later on 2026-11-24 in
+`docs/evidence/demo-screenshots.md`; the earlier “No screenshots or video were
+captured” line below refers to this smoke-check run.
+
 ## Deployment
 
 - Subscription: Azure for Students

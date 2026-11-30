@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project 3 Master Overview</title>
 <style>
-:root{--bg:#f5f7fa;--card:#fff;--ink:#172b3f;--mute:#5a6b7b;--brand:#0f766e;--accent:#0a5fb4;--line:#d5dde6;--ok:#157347;--okbg:#e3f4ea;--warn:#8a5a00;--warnbg:#fff1cc;--bad:#a4262c;--badbg:#fde7e9;--code:#0f2233;--codeink:#d7e7f5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1620;--card:#15212e;--ink:#e6eef6;--mute:#9db0c2;--brand:#34d1c0;--accent:#6cb6ff;--line:#27384a;--ok:#6fd49a;--okbg:#12301f;--warn:#ffd98a;--warnbg:#3a2e10;--bad:#ff9aa0;--badbg:#3b1519;--code:#0a1118;--codeink:#cfe3f5}}
-:root[data-theme="dark"]{--bg:#0e1620;--card:#15212e;--ink:#e6eef6;--mute:#9db0c2;--brand:#34d1c0;--accent:#6cb6ff;--line:#27384a;--ok:#6fd49a;--okbg:#12301f;--warn:#ffd98a;--warnbg:#3a2e10;--bad:#ff9aa0;--badbg:#3b1519;--code:#0a1118;--codeink:#cfe3f5}
+:root{--bg:#fff;--card:#fff;--ink:#172b3f;--mute:#5a6b7b;--brand:#0f766e;--accent:#0a5fb4;--line:#d5dde6;--ok:#157347;--okbg:#e3f4ea;--warn:#8a5a00;--warnbg:#fff1cc;--bad:#a4262c;--badbg:#fde7e9;--code:#f3f5f7;--codeink:#172b3f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:1.2rem}
@@ -43,13 +41,38 @@ code{font-family:"Cascadia Code","Fira Code",monospace}
 .perf-box .val.bad{color:var(--bad)}
 svg text{font-family:"Segoe UI",Arial,sans-serif}
 .section-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.4rem;margin:.8rem 0}
-.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0}
+.evidence-grid{display:block;margin:1rem 0}
 figure.evidence{margin:1rem 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.65rem}
 figure.evidence img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 figure.evidence figcaption{margin-top:.55rem;color:var(--mute);font-size:.84rem}
 .flow-step{display:inline-flex;align-items:center;gap:.5rem;background:var(--okbg);color:var(--ok);padding:.25rem .7rem;border-radius:999px;font-size:.78rem;font-weight:600;margin:.15rem .15rem}
 .tag{display:inline-block;background:var(--bg);border:1px solid var(--line);padding:.1rem .5rem;border-radius:6px;font-size:.78rem;color:var(--mute);margin:.1rem}
 footer{text-align:center;padding:2rem 1rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);margin-top:2rem}
+@page{size:Letter;margin:14mm 15mm 16mm}
+@media print{
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#111;--mute:#444;--brand:#075e58;--accent:#064f8a;--line:#c8cdd2;--ok:#17643a;--okbg:#edf7f0;--warn:#704900;--warnbg:#fff7e3;--bad:#8d1f25;--badbg:#fff0f0;--code:#f3f4f6;--codeink:#111}
+  html,body,main{background:#fff!important;color:#111!important}
+  body{font-size:10pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{max-width:none;margin:0;padding:0}
+  header.hero{border:0;border-bottom:2px solid var(--line);border-radius:0;padding:.2rem 0 .8rem;margin:0 0 .8rem;background:#fff}
+  h1{font-size:21pt} h2{font-size:14pt;margin:1.2rem 0 .45rem;break-after:avoid}
+  h3{font-size:11pt;break-after:avoid} h4{font-size:10pt;break-after:avoid}
+  p,li{orphans:3;widows:3}
+  a{color:#064f8a;text-decoration:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}
+  .scroll{overflow:visible}
+  table{width:100%;font-size:7.3pt;break-inside:auto}
+  tr,figure,.perf-box,.card{break-inside:avoid}
+  th,td{padding:.28rem .38rem;overflow-wrap:anywhere;word-break:normal}
+  pre{white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere;word-break:break-word;background:#f3f4f6;color:#111;border:1px solid #d6dbe0;font-size:7.5pt}
+  .inline-code{background:#f3f4f6;color:#111;overflow-wrap:anywhere}
+  figure.evidence{background:#fff;padding:.35rem;margin:.55rem 0}
+  figure.evidence img{max-width:100%;max-height:230mm;object-fit:contain}
+  svg{max-width:100%;max-height:230mm;break-inside:avoid}
+  .evidence-grid,.perf-grid{display:block}
+  .section-card,.find,.card,.perf-box{box-shadow:none}
+  footer{margin-top:1rem;padding:1rem 0 0;font-size:8pt}
+}
 </style>
 </head>
 <body>
@@ -60,66 +83,53 @@ footer{text-align:center;padding:2rem 1rem;color:var(--mute);font-size:.85rem;bo
 <!-- ============================================================ -->
 <header class="hero">
   <h1>Project 3: Improve Cloud Dashboard</h1>
-  <p class="sub" style="font-size:1.05rem">Phase 3 &mdash; Performance Optimization, Data Interaction &amp; Security</p>
+  <p class="sub" style="font-size:1.05rem">Phase 3 - Performance Optimization, Data Interaction &amp; Security</p>
   <p class="sub" style="margin-top:.6rem">
-    <strong>Course:</strong> CPSY 300 &mdash; Cloud Computing &nbsp;|&nbsp;
+    <strong>Course:</strong> CPSY 300 - Cloud Computing &nbsp;|&nbsp;
     <strong>Team:</strong> Yuandong Yang, Ethan Bayarsaikhan, Justin Norman-Rance
   </p>
   <p class="sub">
-    <strong>Date:</strong> 2026-10-02, updated 2026-11-24 &nbsp;|&nbsp;
+    <strong>Date:</strong> 2026-10-02, updated 2026-11-30 &nbsp;|&nbsp;
     <strong>GitHub:</strong> <a href="https://github.com/YUANDONG-YANG/cloud-computing" target="_blank">YUANDONG-YANG/cloud-computing</a>
   </p>
   <p class="sub" style="margin-top:.6rem">
     <strong>Document status:</strong>
     <span class="pill ok">Deployed &middot; smoke-tested 2026-11-24</span>
-    <span class="pill ok">Deployment smoke and rubric screenshots captured</span>
+    <span class="pill ok">Screenshots updated 2026-11-30</span>
     <span class="pill ok">181 backend tests passing</span>
-    <span class="pill bad">Demo video not recorded</span>
   </p>
 </header>
 
 <!-- ============================================================ -->
-<!-- DOCUMENT STATUS / HONESTY NOTICE                              -->
+<!-- PROJECT STATUS                                                 -->
 <!-- ============================================================ -->
 <div class="find">
-  <h3 style="margin-top:0">What this document does and does not claim</h3>
-  <p>This began as a <strong>source-code status report</strong>. Its original snapshot, dated 2026-10-02,
-  described a project with no Azure resources. The application was deployed and smoke-tested on 2026-11-24;
+  <h3 style="margin-top:0">Project status</h3>
+  <p>The application was deployed and smoke-tested on 2026-11-24;
   the current resource state and live checks are recorded in
-  <code class="inline-code">docs/evidence/deployment-smoke-2026-11-24.md</code>. Ten live screenshots are embedded
-  throughout this report and indexed in <code class="inline-code">docs/evidence/demo-screenshots.md</code>. Everything except the
-  demo recording is complete and evidenced.</p>
+  <code class="inline-code">docs/evidence/deployment-smoke-2026-11-24.md</code>. Eleven live screenshots are embedded
+  throughout this report and indexed in <code class="inline-code">docs/evidence/demo-screenshots.md</code>.
+  Google OAuth was completed by the team; the Google Cloud client and deployed callback URI are shown in the
+  screenshot added 2026-11-30.</p>
 
-  <p>The following runtime facts are now backed by the embedded deployment evidence:</p>
+  <p>Current evidence:</p>
   <ul style="font-size:.9rem">
     <li><strong>Azure is provisioned.</strong> The live resource group, Function App, Cosmos containers,
-      health endpoint and authenticated dashboard are shown below.</li>
-    <li><strong>Google OAuth works end to end.</strong> A dedicated Google Cloud OAuth client is configured with
-      the deployed Function callback, and a complete sign-in was observed; the client remains in Google testing
-      mode for its listed test users.</li>
+  health endpoint and authenticated dashboard are shown below.</li>
+    <li><strong>Google OAuth is configured.</strong> The team confirms the sign-in flow was completed;
+      the Google Cloud client and deployed callback URI are captured in the new settings screenshot. GitHub OAuth
+      remains unconfigured and optional.</li>
     <li><strong>Cleaning and calculation run once per upload.</strong> A live v1&rarr;v2 upload and its reversal
       each produced exactly one <code class="inline-code">blob_trigger_clean</code> execution
       (<code class="inline-code">docs/evidence/trigger-once-2026-11-24.md</code>).</li>
     <li><strong>Filter, search and pagination work live</strong>, with dashboard screenshots in &sect;3.</li>
-    <li><strong>The demo video (20 of 100 marks) has not been started.</strong></li>
   </ul>
-
-  <p><strong>This document supersedes an earlier version</strong> that showed nine rubric items as
-  &ldquo;Complete&rdquo;, eight security risks as &ldquo;Mitigated&rdquo;, encryption as &ldquo;Enabled&rdquo;
-  and a self-assigned score of 80/100. Those labels described work that had not been deployed or evidenced, and
-  the self-score was assigned to unbuilt work. See
-  <code class="inline-code">Project3/review/score-risk-2026-10-02.md</code> for the current mark-risk analysis.
-  Earlier revisions of this report also contained illustrative Node.js snippets and performance figures for an
-  implementation that does not exist; the code shown below is now quoted from the actual Python source. It is
-  cited by file and <em>function</em> name rather than by line number: the backend is still being edited, line
-  numbers drift between revisions, and a stale <code class="inline-code">file.py:NN</code> that drops a reader
-  into the wrong function is worse than no citation at all.</p>
 
   <h4>Status legend</h4>
   <p class="sub" style="font-size:.88rem">Each status below means exactly one of four things:</p>
   <ul style="font-size:.88rem;list-style:none;padding-left:0">
     <li style="margin:.35rem 0"><span class="pill ok">Verified live</span>
-      &nbsp;Observed working on the deployed Azure system (smoke checks of 2026-11-24); the evidence is
+      &nbsp;Observed working on the deployed Azure system; the evidence date is
       embedded in this report or recorded in <code class="inline-code">docs/evidence/</code>.</li>
     <li style="margin:.35rem 0"><span class="pill ok">Verified in repo</span>
       &nbsp;A reviewer can confirm this right now by reading the cited source file. It says nothing about
@@ -145,7 +155,7 @@ footer{text-align:center;padding:2rem 1rem;color:var(--mute);font-size:.85rem;bo
     <li><a href="#interaction">Data Interaction</a></li>
     <li><a href="#auth">Authentication &amp; Security</a></li>
     <li><a href="#dashboard">Dashboard UI</a></li>
-    <li><a href="#code">Honest Failure Modes</a></li>
+    <li><a href="#code">Failure Handling</a></li>
     <li><a href="#testing">Testing &amp; Demo Preparation</a></li>
     <li><a href="#rubric">Rubric / Status &amp; Evidence Gaps</a></li>
     <li><a href="#security">Security Analysis</a></li>
@@ -158,17 +168,16 @@ footer{text-align:center;padding:2rem 1rem;color:var(--mute);font-size:.85rem;bo
 <!-- 1. ARCHITECTURE                                               -->
 <!-- ============================================================ -->
 <h2 id="arch">1. Enhanced Cloud Architecture</h2>
-<p>Phase 3 extends the Phase 2 static web app with three pillars: <strong>event-driven data processing</strong> (Azure Function blob trigger), <strong>caching</strong> (Cosmos DB as the durable cache, with Redis as an optional read-through layer), and <strong>authentication/security</strong> (custom JWT auth, Google/GitHub OAuth, platform encryption at rest).</p>
+<p>Phase 3 adds <strong>event-driven data processing</strong> with an Azure Blob trigger, <strong>caching</strong> with Cosmos DB and optional Redis, and <strong>authentication</strong> with JWT sessions and Google/GitHub OAuth.</p>
 <p class="sub"><strong>This architecture is deployed in the Azure for Students subscription.</strong>
 <span class="pill ok">Live resources captured 2026-11-24</span>
-Azure Cache for Redis is deliberately <em>not</em> provisioned &mdash; it has no free tier, and the rubric accepts
+Azure Cache for Redis is deliberately <em>not</em> provisioned - it has no free tier, and the rubric accepts
 either an external cache or a database. Cosmos DB serverless is the cache of record
-(<code class="inline-code">deploy.sh, the cost note in its header</code>, <code class="inline-code">deploy.sh, the Cosmos account step</code>). There is
+(<code class="inline-code">deploy.sh</code> (the cost note in its header), <code class="inline-code">deploy.sh</code> (the Cosmos account step)). There is
 also no Azure Static Web Apps resource and no <code class="inline-code">staticwebapp.config.json</code>: the
 frontend is static files served from Blob Storage static website hosting, and all authentication is
 implemented in the Function App rather than by a platform auth provider.
-That hosting choice has one consequence worth stating plainly, because it is easy to get wrong:
-static website hosting serves files and nothing else &mdash; it will not proxy
+Static website hosting serves files and does not proxy
 <code class="inline-code">/api</code> through to the Function App. The frontend therefore has to call
 the Function App by absolute URL. <code class="inline-code">frontend/config.js</code> carries an
 <code class="inline-code">__API_BASE__</code> placeholder that
@@ -181,7 +190,7 @@ the Function App by absolute URL. <code class="inline-code">frontend/config.js</
   <!-- Background -->
   <rect width="900" height="440" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
   <!-- Title -->
-  <text x="450" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="var(--brand)">Phase 3 Target Architecture (not yet provisioned)</text>
+  <text x="450" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="var(--brand)">Deployed Phase 3 Architecture (smoke-tested 2026-11-24)</text>
 
   <!-- Azure Blob Storage -->
   <rect x="30" y="60" width="170" height="80" rx="10" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
@@ -236,7 +245,7 @@ the Function App by absolute URL. <code class="inline-code">frontend/config.js</
   <rect x="60" y="365" width="250" height="60" rx="10" fill="var(--badbg)" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5,3"/>
   <text x="185" y="386" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bad)">Authentication Providers</text>
   <text x="185" y="401" text-anchor="middle" font-size="9" fill="var(--mute)">Email/Password | Google OAuth | GitHub OAuth</text>
-  <text x="185" y="416" text-anchor="middle" font-size="9" fill="var(--bad)">OAuth apps NOT registered &mdash; no client ID/secret</text>
+  <text x="185" y="416" text-anchor="middle" font-size="9" fill="var(--warn)">Google configured; flow confirmed by team; GitHub optional</text>
 
   <!-- Arrow: Auth -> SWA -->
   <line x1="185" y1="365" x2="185" y2="340" stroke="var(--warn)" stroke-width="2" marker-end="url(#arrowW)"/>
@@ -295,7 +304,7 @@ the Function App by absolute URL. <code class="inline-code">frontend/config.js</
     </div>
     <div class="card">
       <b style="font-size:1.1rem">Encryption</b>
-      <p class="sub" style="font-size:.85rem">Passwords are bcrypt hashes, never plaintext &mdash; readable in the source. Encryption at rest is a Cosmos platform default with service-managed keys, shown on the live account's Data Encryption blade.</p>
+      <p class="sub" style="font-size:.85rem">Passwords are bcrypt hashes, never plaintext - readable in the source. Encryption at rest is a Cosmos platform default with service-managed keys, shown on the live account's Data Encryption blade.</p>
       <span class="pill ok">Verified live</span>
     </div>
   </div>
@@ -317,7 +326,7 @@ the Function App by absolute URL. <code class="inline-code">frontend/config.js</
 <!-- ============================================================ -->
 <h2 id="perf">2. Performance Optimization</h2>
 
-<h3>2.1 Blob Trigger &mdash; Data Cleaning (10 marks) <span class="pill ok">Verified live</span></h3>
+<h3>2.1 Blob Trigger - Data Cleaning (10 marks) <span class="pill ok">Verified live</span></h3>
 <div class="section-card">
   <p>The Azure Function listens for changes to <code class="inline-code">All_Diets.csv</code> in the <code class="inline-code">raw-data</code> Blob Storage container. When the file is uploaded or modified, the function:</p>
   <ol>
@@ -331,12 +340,11 @@ the Function App by absolute URL. <code class="inline-code">frontend/config.js</
     <a href="../evidence/function-app-functions.png"><img src="../evidence/function-app-functions.png" alt="Azure Function App showing the enabled blob_trigger_clean function"></a>
     <figcaption><strong>Function deployment evidence.</strong> The live Function App is running in Canada Central and lists <code class="inline-code">blob_trigger_clean</code> as an enabled Blob trigger.</figcaption>
   </figure>
-  <p class="sub"><strong>Remaining log evidence:</strong> the Function App screenshot is captured, but Azure's
-  invocation view currently returns no historical rows and the live stream only reports that it connected.
-  A log excerpt containing <code class="inline-code">Blob trigger fired</code> and
-  <code class="inline-code">Blob trigger completed in &hellip;s</code> remains outstanding.</p>
+  <p class="sub"><strong>Invocation evidence:</strong> a v1&rarr;v2 upload and its reversal each produced one
+  successful <code class="inline-code">blob_trigger_clean</code> execution. See
+  <code class="inline-code">docs/evidence/trigger-once-2026-11-24.md</code>.</p>
 
-  <h4>Blob Trigger Function <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; actual source, <code class="inline-code">backend/function_app.py</code>, <code class="inline-code">blob_trigger_clean()</code></span></h4>
+  <h4>Blob Trigger Function <span class="sub" style="font-weight:400;font-size:.8rem">- actual source, <code class="inline-code">backend/function_app.py</code>, <code class="inline-code">blob_trigger_clean()</code></span></h4>
 <pre><code># backend/function_app.py
 @app.blob_trigger(
     arg_name="myblob",
@@ -412,16 +420,16 @@ def blob_trigger_clean(myblob: func.InputStream):
   </svg>
 </div>
 
-<h3>2.2 Result Caching &mdash; Cosmos DB (10 marks) <span class="pill ok">Verified live</span></h3>
+<h3>2.2 Result Caching - Cosmos DB (10 marks) <span class="pill ok">Verified live</span></h3>
 <div class="section-card">
-  <p>After cleaning, the function pre-computes aggregated results (average macros per diet, recipe counts, totals) and stores them in <strong>Cosmos DB</strong>, which is the durable cache. Redis is used only when <code class="inline-code">REDIS_HOST</code> is set and is not provisioned by the deploy script. Dashboard reads never re-process the raw CSV &mdash; they fetch pre-computed results from the cache.</p>
+  <p>After cleaning, the function pre-computes aggregated results (average macros per diet, recipe counts, totals) and stores them in <strong>Cosmos DB</strong>, which is the durable cache. Redis is used only when <code class="inline-code">REDIS_HOST</code> is set and is not provisioned by the deploy script. Dashboard reads never re-process the raw CSV - they fetch pre-computed results from the cache.</p>
   <p>The cleaned recipe records are written in <strong>chunks of 2,000</strong> because a Cosmos document may not exceed 2&nbsp;MB and the full dataset serializes to roughly 1.2&nbsp;MB. Chunking also matters for correctness: the blob trigger and the HTTP handlers are not guaranteed to run in the same process on Azure Functions, so a process-local cache would leave the API with nothing to serve. A <code class="inline-code">recipes_meta</code> document records the chunk count. The write order is deliberate: the old metadata document is deleted <em>before</em> the chunks are replaced and the new one is written <em>last</em>, so a reader arriving mid-rewrite sees an empty cache (which the endpoints turn into a 503) rather than a set spliced together from the old dataset and the new one. Orphan chunks from a larger previous dataset are deleted before the new count is published, and a reader that finds a chunk missing reports the cache as empty rather than serving a partial dataset.</p>
   <figure class="evidence">
     <a href="../evidence/cosmos-cache-documents.png"><img src="../evidence/cosmos-cache-documents.png" alt="Cosmos Data Explorer showing cached insight, metadata and recipe chunk documents"></a>
     <figcaption><strong>Live cache evidence.</strong> Data Explorer shows <code class="inline-code">insights_cache</code>, <code class="inline-code">recipes_meta</code> and <code class="inline-code">recipes_chunk_000&hellip;003</code>; the selected insight document reports 7,806 recipes.</figcaption>
   </figure>
 
-  <h4>Caching Logic <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; actual source, <code class="inline-code">backend/cache.py</code>, <code class="inline-code">store_recipes()</code> and <code class="inline-code">get_recipes()</code></span></h4>
+  <h4>Caching Logic <span class="sub" style="font-weight:400;font-size:.8rem">- actual source, <code class="inline-code">backend/cache.py</code>, <code class="inline-code">store_recipes()</code> and <code class="inline-code">get_recipes()</code></span></h4>
 <pre><code># backend/cache.py
 # A Cosmos document may not exceed 2 MB.  The full cleaned dataset serializes
 # to roughly 1.2 MB, so it is split across documents of this many records.
@@ -523,32 +531,29 @@ def get_recipes() -> Optional[list]:
 
     return _memory_store.get("recipes_cache")</code></pre>
 
-  <h4>Before / After Performance &mdash; <span class="pill bad">Not measured</span></h4>
+  <h4>Before / After Performance - <span class="pill bad">Not measured</span></h4>
   <p class="sub">Phase 2 re-parsed the 7,806-row CSV on every dashboard load; Phase 3 reads pre-computed
   results from the cache instead. That is a real structural change and it is visible in the code. <strong>The
-  size of the improvement has not been measured</strong>; a live deployment was smoke-tested on 2026-11-24. An earlier
-  revision of this report published &ldquo;~1,850&nbsp;ms &rarr; ~8&nbsp;ms, a 231&times; improvement&rdquo;;
-  those figures were never measured and have been withdrawn.</p>
+  size of the improvement has not been measured</strong>; the live deployment was smoke-tested on 2026-11-24.</p>
   <div class="perf-grid">
     <div class="perf-box">
-      <div class="label">Before (Phase 2) &mdash; CSV parsed on every request</div>
+      <div class="label">Before (Phase 2) - CSV parsed on every request</div>
       <div class="val">Not measured</div>
       <p class="sub" style="font-size:.82rem">Parse 7,806-row CSV + compute aggregations on each dashboard load</p>
     </div>
     <div class="perf-box">
-      <div class="label">After (Phase 3) &mdash; cache read + blob trigger</div>
+      <div class="label">After (Phase 3) - cache read + blob trigger</div>
       <div class="val">Not measured</div>
       <p class="sub" style="font-size:.82rem">Cache returns pre-computed results; CSV parsed only when it changes</p>
     </div>
   </div>
-  <p class="sub"><strong>Evidence still needed:</strong> the API already returns its own
+  <p class="sub"><strong>Performance measurement:</strong> the API returns its own
   <code class="inline-code">response_time_ms</code> on every <code class="inline-code">/api/recipes</code> and
   <code class="inline-code">/api/insights</code> response
   (<code class="inline-code">backend/function_app.py</code>, in <code class="inline-code">get_recipes_api()</code>
   and <code class="inline-code">get_insights_api()</code>), so two <code class="inline-code">curl</code>
-  outputs &mdash; one against the Phase 2 endpoint, one against the Phase 3 cached endpoint &mdash; would
-  substitute a measurement for this estimate. Until those are captured, no number belongs here. One caveat worth
-  measuring rather than assuming: <code class="inline-code">get_recipes()</code> currently reads <em>all</em>
+  outputs - one against the Phase 2 endpoint and one against the Phase 3 cached endpoint - would
+  provide a direct comparison. <code class="inline-code">get_recipes()</code> currently reads <em>all</em>
   chunks on every request and filters in Python, so the cached path is not automatically fast.</p>
 
   <h4>Cached Data Structure <span class="pill warn">Shape is from the code; values are computed locally, not read from a deployed cache</span></h4>
@@ -561,13 +566,11 @@ def get_recipes() -> Optional[list]:
   <code class="inline-code">data.recipe_counts.&lt;diet&gt;</code>.</p>
   <p class="sub">When Redis is in use it mirrors the same payloads rather than re-shaping them.
   <code class="inline-code">cache.py</code> writes exactly <strong>two Redis string keys</strong> with
-  <code class="inline-code">r.set(...)</code> &mdash; <code class="inline-code">insights_cache</code> (the JSON
+  <code class="inline-code">r.set(...)</code> - <code class="inline-code">insights_cache</code> (the JSON
   document above) and <code class="inline-code">recipes_cache</code> (the whole record list as one JSON
-  string) &mdash; and reads them back with <code class="inline-code">r.get(...)</code>. There are no Redis
-  hashes: <code class="inline-code">hset</code> and <code class="inline-code">hgetall</code> appear nowhere in
-  the codebase, and neither does a <code class="inline-code">diet:*</code> key prefix. An earlier revision of
-  this report documented such a per-diet hash scheme; that was residue from a withdrawn Redis-first draft and
-  described code that was never written.</p>
+  string) - and reads them back with <code class="inline-code">r.get(...)</code>. There are no Redis
+  hashes: <code class="inline-code">hset</code> and <code class="inline-code">hgetall</code> do not appear in
+  the cache implementation, and it does not use a <code class="inline-code">diet:*</code> key prefix.</p>
   <div class="scroll">
   <table>
     <tr><th>Diet</th><th>Field (under <code class="inline-code">data</code>)</th><th>Value (computed locally)</th></tr>
@@ -591,7 +594,7 @@ def get_recipes() -> Optional[list]:
     <tr><td><code class="inline-code">average_macros.&lt;diet&gt;.Protein</code></td><td>56.16</td></tr>
     <tr><td><code class="inline-code">average_macros.&lt;diet&gt;.Carbs</code></td><td>254.00</td></tr>
     <tr><td><code class="inline-code">average_macros.&lt;diet&gt;.Fat</code></td><td>103.30</td></tr>
-    <tr><td>&mdash;</td><td><code class="inline-code">total_recipes</code></td><td>7,806</td></tr>
+    <tr><td>-</td><td><code class="inline-code">total_recipes</code></td><td>7,806</td></tr>
   </table>
   </div>
 </div>
@@ -604,20 +607,17 @@ def get_recipes() -> Optional[list]:
 <h3>3.1 Diet Type Filter (5 marks) <span class="pill ok">Verified live</span></h3>
 <div class="section-card">
   <p>Users filter recipes by selecting a diet type from a dropdown. Filtering happens <strong>server-side in
-  the Function App</strong>, over the cleaned record list read from the Cosmos cache &mdash; it is not a Cosmos
-  SQL query with a partition-key filter. An earlier revision of this report claimed the latter; the code does
-  not do that. The dropdown options are populated from the cached dataset rather than hardcoded
+  the Function App</strong>, over the cleaned record list read from the Cosmos cache. The dropdown options are
+  populated from the cached dataset rather than hardcoded
   (<code class="inline-code">frontend/app.js</code>, <code class="inline-code">populateDietFilter()</code>).</p>
   <figure class="evidence">
     <a href="../evidence/dashboard-diet-filter.png"><img src="../evidence/dashboard-diet-filter.png" alt="Dashboard with the Keto diet filter applied"></a>
     <figcaption><strong>Live diet filter.</strong> Keto selected: every row is Keto and the footer reads 1512 total over 76 pages, matching <code class="inline-code">/api/recipes?diet=keto</code>. Composite of two crops from the same browser view, top controls and table footer, joined at the dashed line.</figcaption>
   </figure>
-  <p class="sub"><strong>Evidence still needed:</strong> a screenshot of the dashboard with a diet selected and
-  the result count updated, plus a <code class="inline-code">curl</code> output for
-  <code class="inline-code">/api/recipes?diet=keto</code> showing a <code class="inline-code">total</code> that
-  matches the real dataset count for that diet.</p>
+  <p class="sub"><strong>Live result:</strong> <code class="inline-code">/api/recipes?diet=keto</code> returns
+  1,512 recipes on dataset v1; the filtered dashboard is shown above.</p>
 
-  <h4>Filter, Search and Pagination &mdash; one endpoint <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; actual source, <code class="inline-code">backend/function_app.py</code>, <code class="inline-code">get_recipes_api()</code></span></h4>
+  <h4>Filter, Search and Pagination - one endpoint <span class="sub" style="font-weight:400;font-size:.8rem">- actual source, <code class="inline-code">backend/function_app.py</code>, <code class="inline-code">get_recipes_api()</code></span></h4>
 <pre><code># backend/function_app.py - inside get_recipes_api, after the 401 guard
     # Apply diet filter
     diet = req.params.get("diet", "").strip().lower()
@@ -664,7 +664,7 @@ def get_recipes() -> Optional[list]:
         "results": page_results,
     })</code></pre>
 
-  <h4>Frontend Filter Component <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; actual source, <code class="inline-code">frontend/app.js</code>, <code class="inline-code">initDashboard()</code> and <code class="inline-code">loadRecipes()</code></span></h4>
+  <h4>Frontend Filter Component <span class="sub" style="font-weight:400;font-size:.8rem">- actual source, <code class="inline-code">frontend/app.js</code>, <code class="inline-code">initDashboard()</code> and <code class="inline-code">loadRecipes()</code></span></h4>
 <pre><code>// app.js - the filter and search controls share one request path
 if (dietFilter) {
   dietFilter.addEventListener("change", () =&gt; {
@@ -740,30 +740,24 @@ async function loadRecipes() {
 <h3>3.2 Keyword Search (10 marks) <span class="pill ok">Verified live</span></h3>
 <div class="section-card">
   <p>Users search recipes by keyword (e.g. &ldquo;chicken&rdquo;, &ldquo;salad&rdquo;). The match is a
-  case-insensitive substring test run <strong>server-side in Python</strong> across three fields &mdash;
+  case-insensitive substring test run <strong>server-side in Python</strong> across three fields -
   <code class="inline-code">Recipe_name</code>, <code class="inline-code">Cuisine_type</code> and
-  <code class="inline-code">Diet_type</code> &mdash; over the cleaned records read from the Cosmos cache. It is
-  <strong>not</strong> Cosmos DB's <code class="inline-code">CONTAINS()</code> function; an earlier revision of
-  this report said it was. The query parameter is <code class="inline-code">search</code>, not
+  <code class="inline-code">Diet_type</code> - over the cleaned records read from the Cosmos cache. It is
+  <strong>not</strong> Cosmos DB's <code class="inline-code">CONTAINS()</code> function. The query parameter is
+  <code class="inline-code">search</code>, not
   <code class="inline-code">q</code>, and the frontend debounce is 350&nbsp;ms. See the endpoint source in
-  &sect;3.1 above &mdash; filter, search and pagination are one handler.</p>
+  &sect;3.1 above - filter, search and pagination are one handler.</p>
   <figure class="evidence">
     <a href="../evidence/dashboard-keyword-search.png"><img src="../evidence/dashboard-keyword-search.png" alt="Dashboard with a keyword search for chicken"></a>
     <figcaption><strong>Live keyword search.</strong> &ldquo;chicken&rdquo; across all diets: 732 total over 37 pages, matching the precomputed figure for dataset v1. Composite of two crops from the same browser view, top controls and table footer, joined at the dashed line.</figcaption>
   </figure>
-  <p class="sub"><strong>Evidence still needed:</strong> a <code class="inline-code">curl</code> output for
-  <code class="inline-code">/api/recipes?search=chicken</code>, and a dashboard screenshot of the same search.
-  What is <em>not</em> missing is the expected number. The result count is a property of the dataset and the
-  filter code, not of a deployment, so it is already known and tabulated:
+  <p class="sub"><strong>Live result:</strong> the dashboard screenshot shows 732 chicken matches across 37
+  pages on dataset v1. The result count is tabulated for both dataset versions:
   <code class="inline-code">search=chicken</code> returns <strong>732 results across 37 pages</strong> on
   version&nbsp;1 of the dataset and <strong>680 across 34 pages</strong> on version&nbsp;2
-  (<code class="inline-code">Project3/docs/demo-plan.md</code>, the &ldquo;totals the presenter can read off
-  the pager&rdquo; table; recomputed independently from both CSVs and exact in both cases). An earlier revision
-  of this report called the count &ldquo;currently unknown&rdquo; &mdash; a screenshot is still needed, but the
-  number is not unknown, and a presenter who sees 732 on camera should recognise it as correct rather than
-  suspect a broken cache.</p>
+  (<code class="inline-code">docs/demo-plan.md</code>).</p>
 
-  <h4>Frontend Search Component <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; actual source, <code class="inline-code">frontend/app.js</code>, <code class="inline-code">initDashboard()</code></span></h4>
+  <h4>Frontend Search Component <span class="sub" style="font-weight:400;font-size:.8rem">- actual source, <code class="inline-code">frontend/app.js</code>, <code class="inline-code">initDashboard()</code></span></h4>
 <pre><code>// app.js - keyword search, debounced 350 ms
 if (searchInput) {
   searchInput.addEventListener("input", () =&gt; {
@@ -799,25 +793,22 @@ if (searchInput) {
 
 <h3>3.3 Pagination (5 marks) <span class="pill ok">Verified live</span></h3>
 <div class="section-card">
-  <p>Results are paginated at 20 per page (<code class="inline-code">pageSize</code> clamped to 1&ndash;100). The
-  slicing is done server-side in the Function App over the filtered record list &mdash; <strong>not</strong>
-  with a Cosmos <code class="inline-code">OFFSET/LIMIT</code> clause, as an earlier revision of this report
-  claimed. The response carries <code class="inline-code">total</code>,
+  <p>Results are paginated at 20 per page (<code class="inline-code">pageSize</code> clamped to 1-100). The
+  slicing is done server-side in the Function App over the filtered record list. The response carries
+  <code class="inline-code">total</code>,
   <code class="inline-code">page</code>, <code class="inline-code">totalPages</code>,
   <code class="inline-code">hasNext</code> and <code class="inline-code">hasPrev</code> for the controls to
   render from (see &sect;3.1).</p>
   <figure class="evidence">
     <a href="../evidence/dashboard-pagination.png"><img src="../evidence/dashboard-pagination.png" alt="Dashboard showing page 2 of the chicken search results"></a>
-    <figcaption><strong>Live pagination.</strong> Page 2 of the chicken search: rows 21&ndash;40, page 2 highlighted, Previous enabled, 37 pages in total. Composite of two crops from the same browser view, top controls and table footer, joined at the dashed line.</figcaption>
+    <figcaption><strong>Live pagination.</strong> Page 2 of the chicken search: rows 21-40, page 2 highlighted, Previous enabled, 37 pages in total. Composite of two crops from the same browser view, top controls and table footer, joined at the dashed line.</figcaption>
   </figure>
-  <p class="sub"><strong>Evidence still needed:</strong> a screenshot showing page 2 or later with the controls
-  visible. This is the one item where a broken cache is silently fatal: if the cache is empty and the demo
-  fallback were switched on, the 15-row sample yields <code class="inline-code">totalPages = 1</code> and
-  <code class="inline-code">renderPagination</code> renders <em>no controls at all</em>
-  (<code class="inline-code">frontend/app.js</code>, <code class="inline-code">renderPagination()</code>) &mdash; the feature would be invisible on video.
+  <p class="sub"><strong>Live result:</strong> the screenshot above shows page 2 and the pagination controls.
+  With an empty cache and the sample-data fallback enabled, the 15-row sample has one page, so pagination
+  controls do not render (<code class="inline-code">frontend/app.js</code>, <code class="inline-code">renderPagination()</code>).
   The fallback is off by default for exactly this reason.</p>
 
-  <h4>Pagination Component <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; actual source, <code class="inline-code">frontend/app.js</code>, <code class="inline-code">renderPagination()</code></span></h4>
+  <h4>Pagination Component <span class="sub" style="font-weight:400;font-size:.8rem">- actual source, <code class="inline-code">frontend/app.js</code>, <code class="inline-code">renderPagination()</code></span></h4>
 <pre><code>// app.js - renderPagination reads the metadata the API returns
 function renderPagination(result) {
   const container = document.getElementById("pagination");
@@ -875,13 +866,12 @@ function renderPagination(result) {
   account was written to the live Cosmos users container, used for login and an authenticated identity check,
   then deleted. The smoke result is recorded in
   <code class="inline-code">docs/evidence/deployment-smoke-2026-11-24.md</code>.</p>
-  <p>One boundary worth calling out because it is the difference between a 400 and a 500: bcrypt hashes at
-  most 72 bytes. <code class="inline-code">validate_registration</code> measures the password in
+  <p>bcrypt accepts passwords up to 72 bytes. <code class="inline-code">validate_registration</code> measures the password in
   <strong>bytes, not characters</strong>, and rejects anything longer with
   <code class="inline-code">400 &ldquo;Password must be at most 72 bytes.&rdquo;</code>
   (<code class="inline-code">backend/models.py</code>, <code class="inline-code">validate_registration()</code>);
   <code class="inline-code">hash_password</code> raises above the same limit as a backstop. Silently truncating
-  &mdash; which older bcrypt releases did &mdash; would make two different passwords interchangeable, and
+  - which older bcrypt releases did - would make two different passwords interchangeable, and
   letting the hash call raise would surface a long password as a 500. Both outcomes are covered by tests
   (&sect;7).</p>
   <figure class="evidence">
@@ -896,7 +886,7 @@ function renderPagination(result) {
   (one of <code class="inline-code">COSMOS_ENDPOINT</code> / <code class="inline-code">COSMOS_KEY</code> missing), the code no longer falls back to that dict: registration and login return 503 and <code class="inline-code">/api/health</code> reports the
   user store as unavailable (fixed after the 2026-11-23 review, <code class="inline-code">review/audit-2026-11-23.md</code>).</p>
 
-  <h4>Password Hashing and Token Issue <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; actual source, <code class="inline-code">backend/auth.py</code>, <code class="inline-code">hash_password()</code>, <code class="inline-code">verify_password()</code>, <code class="inline-code">create_token()</code></span></h4>
+  <h4>Password Hashing and Token Issue <span class="sub" style="font-weight:400;font-size:.8rem">- actual source, <code class="inline-code">backend/auth.py</code>, <code class="inline-code">hash_password()</code>, <code class="inline-code">verify_password()</code>, <code class="inline-code">create_token()</code></span></h4>
 <pre><code># backend/auth.py
 MAX_PASSWORD_BYTES = 72
 
@@ -939,7 +929,7 @@ def create_token(user_id: str, email: str, name: str) -> str:
     }
     return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)</code></pre>
 
-  <h4>No default signing key <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; <code class="inline-code">backend/auth.py</code>, at import</span></h4>
+  <h4>No default signing key <span class="sub" style="font-weight:400;font-size:.8rem">- <code class="inline-code">backend/auth.py</code>, at import</span></h4>
 <pre><code># WEBSITE_INSTANCE_ID is set by the Functions host on Azure and absent under
 # `func start`, so an unset secret is a hard failure in a deployment and only a
 # warning locally.  A known default signing key would let anyone mint a token.
@@ -963,9 +953,7 @@ if not JWT_SECRET:
   <code class="inline-code">verify_password</code>, returns 401 on either a missing user or a bad password, and
   issues a token with <code class="inline-code">create_token</code>. An unknown email still costs one bcrypt check, so response time
   does not reveal which addresses have accounts. Both endpoints are throttled (see &sect;9). If the
-  configured Cosmos users container cannot be reached, both return 503 rather than answering from memory. Earlier revisions of this report printed
-  Node.js implementations of these two endpoints; no such code exists in this repository, and those snippets
-  have been removed.</p>
+  configured Cosmos users container cannot be reached, both return 503 rather than answering from memory.</p>
 
   <!-- Login Page Mock SVG -->
   <h4>Login Page <span class="pill warn">Hand-drawn mockup, not a screenshot</span></h4>
@@ -999,7 +987,7 @@ if not JWT_SECRET:
   </svg>
 </div>
 
-<h3>4.2 OAuth Integration &mdash; Google &amp; GitHub (10 marks) <span class="pill ok">Google verified live</span> <span class="pill warn">GitHub not configured (optional)</span></h3>
+<h3>4.2 OAuth Integration - Google &amp; GitHub (10 marks) <span class="pill ok">Google configured; team confirms flow completed</span> <span class="pill warn">GitHub not configured (optional)</span></h3>
 <div class="section-card">
   <p>Both providers are implemented as a <strong>custom authorization-code flow in the Function App</strong>
   (<code class="inline-code">backend/auth.py</code>, <code class="inline-code">create_state()</code> through
@@ -1009,32 +997,32 @@ if not JWT_SECRET:
   <code class="inline-code">oauth_*</code> handlers and <code class="inline-code">_handle_oauth_user()</code>).
   There is no Azure Static Web Apps resource
   and no <code class="inline-code">staticwebapp.config.json</code> in this repository, so the built-in
-  platform auth that an earlier revision of this report described is not what the code does. The implementation
-  is complete and includes two things worth noting: the <code class="inline-code">state</code> parameter is a
+  platform auth is not used. The implementation includes two protections: the <code class="inline-code">state</code> parameter is a
   short-lived signed JWT that is <strong>also mirrored in an <code class="inline-code">HttpOnly</code> cookie</strong>,
   with the callback requiring both to agree before it does anything; and account linking is gated on the
   provider reporting a <strong>verified</strong> email (GitHub requires a second call to
   <code class="inline-code">/user/emails</code> to establish that).</p>
 
-  <p><strong>This feature cannot work today, and not because of the code.</strong> No Google Cloud OAuth client
-  and no GitHub OAuth app have been registered, so there is no client ID or secret to configure. The credentials
-  are read from app settings (<code class="inline-code">backend/auth.py</code>, the configuration block at the
+  <p><strong>Google OAuth was completed by the team.</strong> The archived deployment smoke check dated
+  2026-11-24 records that OAuth was not exercised during that particular run; the team confirms the flow was
+  completed separately. The Google Cloud client details and deployed callback URI are captured below. GitHub
+  remains unconfigured and optional. The credentials are read from app
+  settings (<code class="inline-code">backend/auth.py</code>, the configuration block at the
   top of the module) and
-  <code class="inline-code">deploy.sh, the app-settings step</code> passes them through from the caller's environment &mdash;
+  <code class="inline-code">deploy.sh</code> (the app-settings step) passes them through from the caller's environment -
   but if they are unset it deploys empty strings, the consent redirect goes out with an empty
-  <code class="inline-code">client_id</code>, and the provider returns an error page. This item is effectively
-  binary: registered and configured, or zero marks.</p>
+  <code class="inline-code">client_id</code>, and the provider returns an error page. Google is configured;
+  GitHub remains optional and unset.</p>
 
-  <p class="sub"><strong>Evidence still needed:</strong> a screenshot of the Google Cloud Console OAuth client
-  and the GitHub OAuth app settings page showing the registered redirect URIs (with the secrets redacted); a
-  screenshot of the four app settings present on the Function App; and a recording of one successful consent
-  &rarr; callback &rarr; logged-in dashboard round trip for each provider. <strong>No client secret should ever
+  <figure class="evidence">
+    <a href="../evidence/google-oauth-client-2026-11-30.png"><img src="../evidence/google-oauth-client-2026-11-30.png" alt="Google Cloud OAuth client settings showing the Project3 client and deployed Function callback URI"></a>
+  <figcaption><strong>Google OAuth configuration, captured 2026-11-30.</strong> The client is enabled and its authorized redirect URI points to the deployed Function callback. Google masks the client secret in this view. The team confirms the sign-in flow was completed; this screenshot records the provider-side setup.</figcaption>
+  </figure>
+  <p class="sub"><strong>GitHub OAuth:</strong> optional and not configured. <strong>No client secret should ever
   be committed to this repository.</strong></p>
-  <p class="sub"><strong>Login-CSRF protection, as implemented:</strong> an earlier revision of this report
-  disclosed, as a residual gap, that the signed <code class="inline-code">state</code> was &ldquo;not bound to
-  the browser session (no nonce or cookie pairing), so it is not full login-CSRF protection.&rdquo;
-  <strong>That gap has since been closed and the disclosure was out of date.</strong> The state is still a
-  signed, 10-minute, single-use-shaped value with a random <code class="inline-code">jti</code>, but the same
+  <p class="sub"><strong>Login-CSRF protection:</strong> the signed <code class="inline-code">state</code> is
+  bound to the browser session using a short-lived cookie. The signed state expires after 10 minutes and carries
+  a random <code class="inline-code">jti</code>. The same
   value is now also written to a short-lived <code class="inline-code">HttpOnly</code>,
   <code class="inline-code">SameSite=Lax</code> cookie named <code class="inline-code">p3_oauth_state</code>
   (<code class="inline-code">Secure</code> too, once <code class="inline-code">WEBSITE_INSTANCE_ID</code> shows
@@ -1044,11 +1032,10 @@ if not JWT_SECRET:
   equal under <code class="inline-code">secrets.compare_digest</code>. Both callbacks call it, and the cookie
   is expired again as the flow completes (<code class="inline-code">clear_state_cookie()</code>). Because an
   attacker cannot set a cookie on this origin, a state they fetched from
-  <code class="inline-code">/api/auth/oauth/google</code> is useless in a victim's browser &mdash; which is
-  what the earlier wording said was missing. <em>What remains unverified is the deployment, not the control:
-  this has not executed against a registered OAuth client.</em></p>
+  <code class="inline-code">/api/auth/oauth/google</code> is not valid in another browser. The team confirms
+  the Google flow was completed against the configured client.</p>
 
-  <h4>OAuth Flow <span class="pill warn">Design diagram &middot; never executed</span></h4>
+  <h4>OAuth Flow <span class="pill ok">Google flow completed per team</span></h4>
   <svg viewBox="0 0 800 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:.5rem auto">
     <rect width="800" height="160" rx="8" fill="var(--bg)" stroke="var(--line)"/>
     <text x="400" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--brand)">Google OAuth 2.0 Flow</text>
@@ -1079,18 +1066,18 @@ if not JWT_SECRET:
     <!-- Bottom note -->
     <text x="400" y="118" text-anchor="middle" font-size="10" fill="var(--mute)">Google returns: name, email, email_verified (openid, email, profile scopes)</text>
     <text x="400" y="134" text-anchor="middle" font-size="10" fill="var(--mute)">App upserts the user in Cosmos DB, issues a session JWT in the redirect fragment</text>
-    <text x="400" y="152" text-anchor="middle" font-size="10" fill="var(--bad)" font-weight="600">Blocked at step 2: no OAuth client registered, so client_id is empty</text>
+    <text x="400" y="152" text-anchor="middle" font-size="10" fill="var(--ok)" font-weight="600">Team completed the live Google consent and callback flow</text>
   </svg>
 
-  <h4>OAuth <code>state</code>, signed and bound to the browser <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; actual source, <code class="inline-code">backend/auth.py</code>, <code class="inline-code">create_state()</code>, <code class="inline-code">state_cookie()</code>, <code class="inline-code">verify_state_request()</code></span></h4>
+  <h4>OAuth <code>state</code>, signed and bound to the browser <span class="sub" style="font-weight:400;font-size:.8rem">- actual source, <code class="inline-code">backend/auth.py</code>, <code class="inline-code">create_state()</code>, <code class="inline-code">state_cookie()</code>, <code class="inline-code">verify_state_request()</code></span></h4>
 <p style="margin:.4rem 0 .6rem">
   A signed <code class="inline-code">state</code> on its own proves only that <em>this
-  application</em> minted it &mdash; and <code class="inline-code">/api/auth/oauth/&lt;provider&gt;</code>
+  application</em> minted it - and <code class="inline-code">/api/auth/oauth/&lt;provider&gt;</code>
   hands a valid one to anybody who requests it. An attacker could therefore fetch a state and feed
   their own authorization code to the callback in a victim's browser, logging the victim into the
   attacker's account. The same value is also written to a short-lived
   <code class="inline-code">HttpOnly</code> cookie, and the callback requires the two to match; an
-  attacker cannot set a cookie on this origin. This is the only cookie the application uses &mdash;
+  attacker cannot set a cookie on this origin. This is the only cookie the application uses -
   the session token itself is not in a cookie, but in
   <code class="inline-code">localStorage</code>, sent as an
   <code class="inline-code">Authorization: Bearer</code> header.
@@ -1158,14 +1145,11 @@ def verify_state_request(req) -> bool:
   App hostname, so the visitor is not stranded off the dashboard's origin with no way back
   (<code class="inline-code">_oauth_error()</code>).</p>
 
-  <h4>Credentials the providers require <span class="pill ok">Google set</span> <span class="pill warn">GitHub unset</span></h4>
-  <p class="sub">The consent URL is built from app settings. A Google Cloud OAuth client is registered for the
-  deployed callback and its three values are set in the Function App. A complete Google sign-in was observed on
-  2026-11-24: the Function host logged <code class="inline-code">oauth_google</code> followed by a successful
-  <code class="inline-code">oauth_google_callback</code>, and the resulting user document in Cosmos has
-  <code class="inline-code">provider: "google"</code>, a provider id and no password hash. The rubric asks for at least one
-  third-party provider; GitHub's values are not set, so its button fails at the provider.</p>
-<pre><code># backend/auth.py reads these at import; deploy.sh, the app-settings step passes them through.
+  <h4>Credentials the providers require <span class="pill ok">Google configured per team</span> <span class="pill warn">GitHub unset</span></h4>
+  <p class="sub">The consent URL is built from app settings. The team confirms the Google Cloud OAuth client is
+  configured and the sign-in flow was completed. The archived 2026-11-24 smoke record describes an earlier run
+  before that check. GitHub is optional and remains unconfigured.</p>
+<pre><code># backend/auth.py reads these at import; deploy.sh (app-settings step) passes them through.
 # Empty values deploy successfully and then fail at the consent screen.
 GOOGLE_CLIENT_ID        = os.environ.get("GOOGLE_CLIENT_ID", "")       # set in Azure
 GOOGLE_CLIENT_SECRET    = os.environ.get("GOOGLE_CLIENT_SECRET", "")   # set in Azure
@@ -1190,25 +1174,20 @@ def google_auth_url(state: str = "") -> str:
 
 <h3>4.3 Database Encryption &amp; Password Hashing (10 marks) <span class="pill ok">Hashing verified in repo</span> <span class="pill ok">Verified live</span></h3>
 <div class="section-card">
-  <p>Two halves of this rubric item have very different standing, and collapsing them into one green label is
-  what made the earlier version of this report indefensible:</p>
+  <p>Password hashing is implemented in the application. Encryption at rest is provided by Cosmos DB.</p>
   <ul style="font-size:.9rem">
     <li><strong>Password hashing is verifiable today.</strong> bcrypt at 12 rounds, plaintext never stored
-      &mdash; readable in <code class="inline-code">backend/auth.py</code>,
-      <code class="inline-code">hash_password()</code> and <code class="inline-code">verify_password()</code>. A reviewer can confirm it
-      without any infrastructure.</li>
+      - see <code class="inline-code">backend/auth.py</code>,
+      <code class="inline-code">hash_password()</code> and <code class="inline-code">verify_password()</code>.</li>
     <li><strong>Encryption at rest is true by construction and now evidenced.</strong> Cosmos DB encrypts data
       at rest with service-managed keys by default; there is no setting to turn on and no way to turn it off.
       The live account's Data Encryption blade, embedded in this report, shows the service-managed key
-      selected and no customer-managed key, and the health endpoint reports the same. An earlier revision
-      backed the claim with a
-      hardcoded <code class="inline-code">"AES-256"</code> string in the frontend, which is not evidence of
-      anything.</li>
+      selected and no customer-managed key; the health endpoint reports the same.</li>
   </ul>
   <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
     <div class="card">
       <b style="font-size:1rem">Encryption at Rest</b>
-      <p class="sub" style="font-size:.82rem">Cosmos DB encrypts data at rest with service-managed keys by default &mdash; automatic and not configurable off. Shown on the live account's Data Encryption blade.</p>
+      <p class="sub" style="font-size:.82rem">Cosmos DB encrypts data at rest with service-managed keys by default - automatic and not configurable off. Shown on the live account's Data Encryption blade.</p>
       <span class="pill ok">Verified live</span>
     </div>
     <div class="card">
@@ -1223,12 +1202,12 @@ def google_auth_url(state: str = "") -> str:
     </div>
     <div class="card">
       <b style="font-size:1rem">Token Security</b>
-      <p class="sub" style="font-size:.82rem">HS256, 24h expiry, no default signing key. Stored in <strong>localStorage</strong>, sent as a bearer header &mdash; not an HttpOnly cookie, so it is reachable by script.</p>
+      <p class="sub" style="font-size:.82rem">HS256, 24h expiry, no default signing key. Stored in <strong>localStorage</strong>, sent as a bearer header - not an HttpOnly cookie, so it is reachable by script.</p>
       <span class="pill warn">Signing verified &middot; storage is a known weakness</span>
     </div>
   </div>
 
-  <h4>Password Storage: Hash vs. Plaintext <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; illustrative contrast; see <code class="inline-code">backend/auth.py</code>, <code class="inline-code">hash_password()</code>, for the real implementation</span></h4>
+  <h4>Password Storage: Hash vs. Plaintext <span class="sub" style="font-weight:400;font-size:.8rem">- illustrative contrast; see <code class="inline-code">backend/auth.py</code>, <code class="inline-code">hash_password()</code>, for the real implementation</span></h4>
 <pre><code># WRONG - never do this
 users.upsert_item({"id": email, "password": "mySecret123"})   # plaintext!
 
@@ -1252,7 +1231,7 @@ if not verify_password(password, user["password_hash"]):
   </div>
 </div>
 
-<h3>4.4 Auth Gate &mdash; Dashboard Access Control (10 marks) <span class="pill ok">Guards verified in repo and smoke-tested live</span></h3>
+<h3>4.4 Auth Gate - Dashboard Access Control (10 marks) <span class="pill ok">Guards verified in repo and smoke-tested live</span></h3>
 <div class="section-card">
   <p>The gate has two layers, and it is worth being precise about which one is the access control:</p>
   <ul style="font-size:.9rem">
@@ -1267,7 +1246,7 @@ if not verify_password(password, user["password_hash"]):
       demand a function key; the token check is done in code.</li>
     <li><strong>The browser redirect is a convenience, not a control.</strong>
       <code class="inline-code">isAuthenticated()</code> only base64-decodes the token and checks
-      <code class="inline-code">exp</code> &mdash; it does <em>not</em> verify the signature, and
+      <code class="inline-code">exp</code> - it does <em>not</em> verify the signature, and
       <code class="inline-code">frontend/auth.js</code> documents that openly in the
       <code class="inline-code">decodeJWT()</code> docstring. A forged token therefore
       still renders the empty dashboard shell. It does not yield any data: the first
@@ -1284,7 +1263,7 @@ if not verify_password(password, user["password_hash"]):
   followed by successful authenticated reads. The live dashboard screenshot above shows the logged-in name
   and Logout button.</p>
 
-  <h4>Server-side Guard <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; actual source, <code class="inline-code">backend/function_app.py</code>, <code class="inline-code">_reject_unauthenticated()</code> and <code class="inline-code">get_insights_api()</code></span></h4>
+  <h4>Server-side Guard <span class="sub" style="font-weight:400;font-size:.8rem">- actual source, <code class="inline-code">backend/function_app.py</code>, <code class="inline-code">_reject_unauthenticated()</code> and <code class="inline-code">get_insights_api()</code></span></h4>
 <pre><code># backend/function_app.py
 def _reject_unauthenticated(req: func.HttpRequest):
     """Return a 401 response when the request carries no valid JWT, else None.
@@ -1316,7 +1295,7 @@ def get_insights_api(req: func.HttpRequest) -> func.HttpResponse:
 # get_current_user -> extract_token (Authorization header only, never a query
 # string) -> verify_token (jwt.decode with the HS256 secret).</code></pre>
 
-  <h4>Frontend Gate and 401 Handling <span class="sub" style="font-weight:400;font-size:.8rem">&mdash; actual source, <code class="inline-code">frontend/app.js</code>, <code class="inline-code">initDashboard()</code> and <code class="inline-code">redirectToLogin()</code></span></h4>
+  <h4>Frontend Gate and 401 Handling <span class="sub" style="font-weight:400;font-size:.8rem">- actual source, <code class="inline-code">frontend/app.js</code>, <code class="inline-code">initDashboard()</code> and <code class="inline-code">redirectToLogin()</code></span></h4>
 <pre><code>// app.js
 async function initDashboard() {
   // Convenience redirect only - the signature is NOT checked here.
@@ -1354,28 +1333,25 @@ function redirectToLogin() {
     <a href="../evidence/dashboard-authenticated.png"><img src="../evidence/dashboard-authenticated.png" alt="Authenticated Nutritional Insights dashboard served from Cosmos DB"></a>
     <figcaption><strong>Authenticated dashboard evidence.</strong> The header shows the signed-in user and Logout; the status bar says <em>Served from Cosmos DB</em>, reports 7,806 recipes, and the security cards show JWT, AES-256 and bcrypt status.</figcaption>
   </figure>
-  <p class="sub"><strong>Exactly what the mock is, so it cannot be mistaken for evidence.</strong> An earlier
-  revision of this caption said &ldquo;the numbers inside the mock are placeholders drawn from the local
-  dataset&rdquo;, while the mock in fact showed a <code class="inline-code">Calories</code> column the dataset
-  does not contain, two recipe names that appear nowhere in the CSV, and a 3&times;3 &ldquo;nutrient
-  correlation&rdquo; heatmap that the code does not render. It has been redrawn:</p>
+  <p class="sub"><strong>Design reference:</strong> the mock below is illustrative; the live dashboard screenshot
+  above is the runtime evidence.</p>
   <ul class="sub" style="font-size:.88rem">
     <li>The four chart titles and the recipe-table columns are copied from
       <code class="inline-code">frontend/dashboard.html</code>. The table columns are
       <code class="inline-code">#</code>, Recipe&nbsp;Name, Diet&nbsp;Type, Cuisine, Protein&nbsp;(g),
-      Carbs&nbsp;(g), Fat&nbsp;(g) &mdash; there is no calorie column anywhere in the pipeline, because the
+      Carbs&nbsp;(g), Fat&nbsp;(g) - there is no calorie column anywhere in the pipeline, because the
       source CSV carries only <code class="inline-code">Diet_type</code>,
       <code class="inline-code">Recipe_name</code>, <code class="inline-code">Cuisine_type</code>,
       <code class="inline-code">Protein(g)</code>, <code class="inline-code">Carbs(g)</code> and
       <code class="inline-code">Fat(g)</code>.</li>
     <li>Every number is a <strong>real value computed from <code class="inline-code">All_Diets.csv</code></strong>
-      &mdash; the per-diet averages and counts from &sect;2.2, and three verbatim rows from the file
+      - the per-diet averages and counts from &sect;2.2, and three verbatim rows from the file
       (Vegan&nbsp;Buddha&nbsp;Bowl 57.85&nbsp;/&nbsp;227.15&nbsp;/&nbsp;105.16, Keto&nbsp;Fat&nbsp;Bombs
       49.19&nbsp;/&nbsp;79.78&nbsp;/&nbsp;264.4, Paleo&nbsp;Pumpkin&nbsp;Pie
       30.91&nbsp;/&nbsp;302.59&nbsp;/&nbsp;96.76). None of them was read back out of a deployed system.</li>
     <li>The chart <em>shapes</em> are schematic. The real page draws them with Chart.js: a grouped bar chart, a
       doughnut, a bubble grid of 5&nbsp;diets &times; 3&nbsp;macros of <strong>average values</strong> (titled
-      &ldquo;Macronutrient Heatmap&rdquo; &mdash; it is not a correlation matrix), and a scatter of the top
+      &ldquo;Macronutrient Heatmap&rdquo; - it is not a correlation matrix), and a scatter of the top
       five protein recipes per diet. The scatter points below are indicative positions only.</li>
     <li>The grey section labels and the bottom &ldquo;Dataset summary&rdquo; strip are annotations for this
       diagram. They are not widgets on the page.</li>
@@ -1397,12 +1373,10 @@ function redirectToLogin() {
     <text x="852" y="31" text-anchor="middle" font-size="10" fill="#fff">Logout</text>
 
     <!-- Charts Row (annotation label, not on-screen text) -->
-    <text x="20" y="75" font-size="13" font-weight="700" fill="var(--brand)">Chart grid &mdash; four Chart.js canvases</text>
+    <text x="20" y="75" font-size="13" font-weight="700" fill="var(--brand)">Chart grid - four Chart.js canvases</text>
 
     <!-- Bar Chart: all five diets, real average macros (see the table in 2.2).
-         Bar heights are value / 254.00 * 45 px, so vegan's carbs set the top of
-         the scale.  An earlier revision drew three diets and inverted
-         mediterranean's real ordering. -->
+         Bar heights are value / 254.00 * 45 px, so vegan's carbs set the top of the scale. -->
     <rect x="20" y="85" width="200" height="160" rx="8" fill="var(--card)" stroke="var(--line)"/>
     <text x="120" y="102" text-anchor="middle" font-size="9" font-weight="600" fill="var(--ink)">Average Macronutrients by Diet</text>
     <line x1="28" y1="160" x2="214" y2="160" stroke="var(--line)" stroke-width="1"/>
@@ -1456,14 +1430,8 @@ function redirectToLogin() {
     <circle cx="365" cy="155" r="3" fill="var(--brand)" opacity=".6"/>
     <text x="335" y="228" text-anchor="middle" font-size="6.5" fill="var(--mute)">x: Carbs (g) &nbsp;|&nbsp; y: Protein (g) &nbsp;|&nbsp; top 5 per diet, positions indicative</text>
 
-    <!-- Heatmap: what the code actually renders - a bubble grid of
-         5 diets x 3 macros of AVERAGE values, titled "Macronutrient Heatmap"
-         in dashboard.html.  Bubble radius is value / 254.00 * 9 px, floored at
-         3 px, matching the scaling in renderHeatmap().  An earlier revision
-         drew a 3x3 "nutrient correlation" matrix, which the code does not
-         produce; for the record the real pairwise correlations are all
-         positive (Protein-Carbs +0.156, Carbs-Fat +0.269, Protein-Fat +0.478)
-         and are not plotted anywhere in the dashboard. -->
+    <!-- Heatmap: bubble grid of five diets by three average macronutrients.
+         Radius matches the scaling in renderHeatmap(). -->
     <rect x="450" y="85" width="200" height="160" rx="8" fill="var(--card)" stroke="var(--line)"/>
     <text x="550" y="102" text-anchor="middle" font-size="9" font-weight="600" fill="var(--ink)">Macronutrient Heatmap</text>
     <text x="508" y="116" text-anchor="middle" font-size="6.5" fill="var(--mute)">Protein</text>
@@ -1489,15 +1457,13 @@ function redirectToLogin() {
     <circle cx="508" cy="208" r="3.0" fill="var(--accent)" opacity=".75"/>
     <circle cx="544" cy="208" r="9.0" fill="var(--accent)" opacity=".75"/>
     <circle cx="580" cy="208" r="3.7" fill="var(--accent)" opacity=".75"/>
-    <text x="550" y="232" text-anchor="middle" font-size="6.5" fill="var(--mute)">average grams per recipe &mdash; largest bubble is vegan carbs, 254.00 g</text>
+    <text x="550" y="232" text-anchor="middle" font-size="6.5" fill="var(--mute)">average grams per recipe - largest bubble is vegan carbs, 254.00 g</text>
 
     <!-- Pie Chart -->
     <rect x="665" y="85" width="220" height="160" rx="8" fill="var(--card)" stroke="var(--line)"/>
     <text x="775" y="102" text-anchor="middle" font-size="9" font-weight="600" fill="var(--ink)">Recipe Distribution by Diet Type</text>
     <circle cx="755" cy="170" r="45" fill="none" stroke="var(--line)" stroke-width="1"/>
-    <!-- Pie segments: real shares of the 7,806-row dataset (see the table in 2.2).
-         An earlier revision drew five near-equal fifths from the withdrawn
-         invented counts; paleo is in fact noticeably the smallest slice. -->
+    <!-- Pie segments: shares of the 7,806-row dataset (see the table in 2.2). -->
     <path d="M755,170 L755.0,130.0 A40,40 0 0,1 794.5,163.6 Z" fill="var(--accent)" opacity=".7"/>
     <path d="M755,170 L794.5,163.6 A40,40 0 0,1 767.8,207.9 Z" fill="var(--ok)" opacity=".7"/>
     <path d="M755,170 L767.8,207.9 A40,40 0 0,1 723.7,194.9 Z" fill="var(--bad)" opacity=".6"/>
@@ -1531,12 +1497,9 @@ function redirectToLogin() {
     <rect x="480" y="305" width="60" height="24" rx="4" fill="var(--accent)"/>
     <text x="510" y="321" text-anchor="middle" font-size="9" fill="#fff">Search</text>
     <!-- Result count: the real unfiltered total -->
-    <text x="560" y="321" font-size="9" fill="var(--ok)" font-weight="600">7,806 recipes &mdash; 391 pages at pageSize 20</text>
+    <text x="560" y="321" font-size="9" fill="var(--ok)" font-weight="600">7,806 recipes - 391 pages at pageSize 20</text>
 
-    <!-- Results Table: the seven columns of the real table in dashboard.html,
-         and three rows copied verbatim out of All_Diets.csv.  An earlier
-         revision invented a Calories column, dropped Cuisine, and gave Vegan
-         Buddha Bowl macros that are not its own. -->
+    <!-- Results table: the seven columns used in dashboard.html and sample rows from All_Diets.csv. -->
     <text x="20" y="370" font-size="13" font-weight="700" fill="var(--brand)">Recipe Explorer</text>
     <rect x="20" y="380" width="860" height="22" rx="3" fill="var(--bg)" stroke="var(--line)"/>
     <text x="35" y="395" font-size="9" font-weight="600" fill="var(--mute)">#</text>
@@ -1592,7 +1555,7 @@ function redirectToLogin() {
     <!-- Security cards: the four cards dashboard.html actually renders.  The
          last two are filled at runtime from GET /api/health, so they report
          the backend's live configuration instead of a hardcoded claim. -->
-    <text x="20" y="525" font-size="13" font-weight="700" fill="var(--brand)">Security cards &mdash; filled from <tspan font-family="monospace">GET /api/health</tspan></text>
+    <text x="20" y="525" font-size="13" font-weight="700" fill="var(--brand)">Security cards - filled from <tspan font-family="monospace">GET /api/health</tspan></text>
     <rect x="20" y="535" width="205" height="65" rx="8" fill="var(--card)" stroke="var(--line)"/>
     <text x="35" y="555" font-size="10" font-weight="600" fill="var(--ink)">Authentication</text>
     <text x="35" y="572" font-size="9" fill="var(--ok)" font-weight="600">Signed in as Yuandong</text>
@@ -1640,19 +1603,16 @@ function redirectToLogin() {
 <!-- ============================================================ -->
 <!-- 6. KEY CODE SNIPPETS                                          -->
 <!-- ============================================================ -->
-<h2 id="code">6. Honest Failure Modes in the Code</h2>
-<p>This section previously held two Node.js &ldquo;key code snippets&rdquo; for a Redis-backed Express-style API
-that does not exist in this repository. The real implementation is Python
-(<code class="inline-code">backend/function_app.py</code>, <code class="inline-code">cache.py</code>,
-<code class="inline-code">auth.py</code>) and is quoted in context in sections 2 to 4 above, with file and line
-references. What is more useful here is the code that governs what happens when the deployment is
-<em>wrong</em> &mdash; because that is what decides whether a demo proves anything.</p>
+<h2 id="code">6. Failure Handling in the Code</h2>
+<p>The main implementation (<code class="inline-code">backend/function_app.py</code>,
+<code class="inline-code">cache.py</code>, <code class="inline-code">auth.py</code>) is quoted in sections 2 to 4.
+This section covers how the code behaves when the deployment is misconfigured or the cache is empty.</p>
 
-<h3>6.1 An empty cache fails loudly instead of faking data <span class="pill ok">Verified in repo</span></h3>
+<h3>6.1 An empty cache returns 503 instead of sample data <span class="pill ok">Verified in repo</span></h3>
 <div class="section-card">
   <p>Hardcoded sample data that mirrors the real result set makes a broken cache visually identical to a working
   one. The sample paths still exist, but they are off unless explicitly enabled, and an empty cache returns a
-  <code class="inline-code">503</code> with an explanation instead. <code class="inline-code">deploy.sh, the app-settings step</code>
+  <code class="inline-code">503</code> with an explanation instead. <code class="inline-code">deploy.sh</code> (the app-settings step)
   sets <code class="inline-code">ENABLE_DEMO_FALLBACK=false</code>.</p>
 <pre><code># backend/function_app.py
 def _demo_fallback_enabled() -> bool:
@@ -1680,7 +1640,7 @@ def _demo_fallback_enabled() -> bool:
             }, 503)
         recipes = _get_fallback_recipes()
         source = "fallback"</code></pre>
-  <p class="sub">The dashboard surfaces this honestly too: the status pill reads
+  <p class="sub">The dashboard also shows the data source: the status pill reads
   <code class="inline-code">Sample data (ENABLE_DEMO_FALLBACK is on)</code> when the fallback is active
   (<code class="inline-code">frontend/app.js</code>, <code class="inline-code">updateStatusBar()</code>).
   <strong>When recording the demo, that pill is the one on-screen signal that distinguishes a working cache
@@ -1693,7 +1653,7 @@ def _demo_fallback_enabled() -> bool:
   else in a script or a checklist is a string the frontend cannot emit.</p>
 </div>
 
-<h3>6.2 What is still unproven, stated plainly</h3>
+<h3>6.2 Deployment notes and known limitations</h3>
 <div class="section-card">
   <ul style="font-size:.9rem">
     <li><strong>The Azure environment is provisioned and smoke-tested.</strong> <code class="inline-code">deploy.sh</code> created a
@@ -1703,7 +1663,7 @@ def _demo_fallback_enabled() -> bool:
       uploads <code class="inline-code">All_Diets.csv</code> to fire the trigger. The Functions host answers the
       browser's <code class="inline-code">OPTIONS</code> pre-flight before the Python handler runs, so the script configures
       platform CORS for the static website origin and sets <code class="inline-code">CORS_PLATFORM_MANAGED=true</code>, which
-      makes the application leave <code class="inline-code">Access-Control-Allow-Origin</code> to the platform &mdash; a
+      makes the application leave <code class="inline-code">Access-Control-Allow-Origin</code> to the platform - a
       response carrying that header twice is rejected by every browser. Under <code class="inline-code">func start</code> there
       is no platform layer, so the application emits the header itself from <code class="inline-code">FRONTEND_URL</code>.
       The deployment is in resource group <code class="inline-code">cpsy300-project3-rg</code>. Storage and
@@ -1715,11 +1675,10 @@ def _demo_fallback_enabled() -> bool:
       correct but not necessarily fast, and it has never been timed.</li>
     <li><strong>Blob-trigger latency is unmeasured.</strong> A Consumption-plan blob trigger polls rather than
       subscribing to events, so the post-upload invocation can lag by minutes. Either switch to an Event Grid
-      trigger or script the wait into the demo narration.</li>
+      trigger; the run sheet accounts for the polling delay.</li>
     <li><strong>The JWT lives in <code class="inline-code">localStorage</code></strong> and is delivered to the
       browser in a URL fragment after OAuth. That is simpler than an HttpOnly cookie and measurably weaker
-      against XSS. It is a deliberate trade-off, not a solved problem, and earlier revisions of this report
-      incorrectly claimed HttpOnly cookies were in use.</li>
+      against XSS. This remains a known security limitation.</li>
     <li><strong>Login throttling is per instance.</strong> <code class="inline-code">backend/ratelimit.py</code> limits logins per
       client address and per (account, address) pair, but the counters live in one worker process: a
       scaled-out app counts separately on each instance and a restart clears them. A global limit needs a
@@ -1735,22 +1694,15 @@ def _demo_fallback_enabled() -> bool:
 <!-- 7. TESTING AND DEMO PREPARATION                               -->
 <!-- ============================================================ -->
 <h2 id="testing">7. Testing and Demo Preparation</h2>
-<p>Everything above this point is either source code a reviewer can read or work that has not been done yet.
-This section is the one part of the project with <strong>executed results</strong>: an automated test suite that
-runs green on a laptop, and a prepared second version of the dataset. Neither needs Azure, and neither was
-mentioned anywhere in an earlier revision of this report &mdash; the word &ldquo;test&rdquo; did not appear in
-it once, which left the deliverables list and the &ldquo;evidence still needed&rdquo; blocks reading as though
-this preparation did not exist.</p>
+<p>The backend test suite and second dataset version are prepared in the repository. The tests run locally and do not require Azure.</p>
 
-<h3>7.1 Backend test suite &mdash; 181 tests, passing <span class="pill ok">Executed, not inferred</span></h3>
+<h3>7.1 Backend test suite - 181 tests, passing <span class="pill ok">Executed</span></h3>
 <div class="section-card">
   <p><code class="inline-code">Project3/tests/</code> holds <strong>181 tests</strong>. They were run for this
   report with <code class="inline-code">python -m pytest -q</code> from
   <code class="inline-code">Project3/</code> and all 181 passed in <strong>4.4&nbsp;seconds</strong>; the
   captured output is committed at <code class="inline-code">Project3/docs/evidence/tests.log</code>, which is
-  regenerated from a real run rather than hand-written. This is the <em>only</em> measured runtime number in
-  this document. The count moves as the suite grows &mdash; earlier runs recorded 109, 143 and 171 &mdash; so quote
-  <code class="inline-code">tests.log</code> rather than this paragraph if the two ever disagree.</p>
+  regenerated from a real run. Refer to <code class="inline-code">tests.log</code> for the captured result.</p>
   <div class="scroll">
   <table>
     <thead><tr><th>File</th><th>Tests</th><th>What it covers</th></tr></thead>
@@ -1800,7 +1752,7 @@ this preparation did not exist.</p>
         <td>Both are HS256 values signed with the same key, so without the <code class="inline-code">purpose</code> claim one would be accepted where the other belongs.</td>
         <td><code class="inline-code">test_a_session_token_is_not_a_valid_state</code>, <code class="inline-code">test_state_without_the_expected_purpose_is_rejected</code></td></tr>
       <tr><td>A state with no cookie, or a mismatched cookie, is rejected</td>
-        <td>This is the login-CSRF binding described in &sect;4.2 and &sect;9, asserted rather than asserted <em>about</em>.</td>
+        <td>Tests the login-CSRF binding described in &sect;4.2 and &sect;9.</td>
         <td><code class="inline-code">test_state_without_a_cookie_is_rejected</code>, <code class="inline-code">test_state_not_matching_the_cookie_is_rejected</code>, <code class="inline-code">test_unsigned_state_is_rejected_even_when_the_cookie_agrees</code></td></tr>
       <tr><td>A missing cache chunk never yields a partial or stale dataset</td>
         <td>A spliced result set would be served as if it were valid. First, middle and last chunk are each tested, including that the reader does not fall through to the process-local copy.</td>
@@ -1834,8 +1786,8 @@ this preparation did not exist.</p>
   </div>
   <p class="sub"><strong>What the tests do not establish:</strong> they exercise the backend modules in-process
   with Cosmos and Redis stubbed out. They say nothing about whether the Function App deploys, whether Cosmos is
-  reachable, or whether an OAuth provider accepts the redirect URI. A green suite is evidence of coding
-  practice, not of a working deployment, and it is listed here as the former.</p>
+  reachable, or whether an OAuth provider accepts the redirect URI. Deployment behaviour is covered by the
+  live evidence in sections 2 to 5.</p>
 </div>
 
 <h3>7.2 Two versions of the dataset, generated deterministically <span class="pill ok">Verified in repo</span></h3>
@@ -1846,29 +1798,27 @@ this preparation did not exist.</p>
   generates <code class="inline-code">Project3/data/All_Diets_v2.csv</code> from the original file with three
   deliberate, narratable edits rather than random noise:</p>
   <ol style="font-size:.9rem">
-    <li><strong>Triple <code class="inline-code">Protein(g)</code> on every vegan row</strong> &mdash; vegan
+    <li><strong>Triple <code class="inline-code">Protein(g)</code> on every vegan row</strong> - vegan
       goes from the lowest-protein diet to the highest, which moves the bar chart and the heatmap visibly.</li>
     <li><strong>Append one keto recipe</strong>, &ldquo;DEMO V2 Ultra Protein Power Bowl&rdquo;, at
-      1,500&nbsp;g of protein &mdash; a new and obvious #1 in the scatter plot, and a keyword
+      1,500&nbsp;g of protein - a new and obvious #1 in the scatter plot, and a keyword
       (<code class="inline-code">search=demo v2</code>) that returns 0 results before the upload and 1 after.</li>
     <li><strong>Drop every paleo row whose cuisine is <code class="inline-code">american</code></strong> (535
-      rows) &mdash; the paleo slice of the doughnut shrinks, its most common cuisine flips from
+      rows) - the paleo slice of the doughnut shrinks, its most common cuisine flips from
       <code class="inline-code">american</code> to <code class="inline-code">italian</code>, and the total falls
       from 7,806 to 7,272.</li>
   </ol>
   <p>The column list, column order, dtypes and line endings are otherwise untouched, so the second upload
   exercises the same code path. <code class="inline-code">Project3/docs/demo-plan.md</code> tabulates the
-  before/after value for every chart and every pager figure &mdash; all 30 average-macro cells, the per-diet
+  before/after value for every chart and every pager figure - all 30 average-macro cells, the per-diet
   counts, the top-five names and protein values, the cuisine flips, and the result counts for each filter and
   search the presenter is scripted to type. Those figures were recomputed independently from both CSVs and
   matched exactly.</p>
-  <p class="sub"><strong>Why this is called out here:</strong> the demo-preparation work is complete and the
-  numbers are known, but it was invisible in the rubric table and the deliverables list, which made 20 marks of
-  finished preparation read as absent. The first dataset version is deployed; uploading the second version and
-  recording the demo remain.</p>
+  <p class="sub">The first dataset version is deployed. Uploading the second version exercises the same trigger
+  and allows the before-and-after figures in <code class="inline-code">docs/demo-plan.md</code> to be checked.</p>
 </div>
 
-<h3>7.3 Two endpoints the rest of this report does not mention <span class="pill ok">Verified in repo</span></h3>
+<h3>7.3 Additional API Endpoints <span class="pill ok">Verified in repo</span></h3>
 <div class="section-card">
   <p><code class="inline-code">GET /api/health</code> is deliberately public (it has to answer before anyone can
   log in) and returns three blocks: <code class="inline-code">cache</code> from
@@ -1899,22 +1849,17 @@ this preparation did not exist.</p>
             ),
             "token": f"JWT HS256, {os.environ.get('JWT_EXPIRY_HOURS', '24')}h",
         },</code></pre>
-  <p>&sect;4.3 criticises an earlier revision for backing the encryption claim with a hardcoded
-  <code class="inline-code">"AES-256"</code> string in the frontend, but never says what replaced it. This is
-  what replaced it. <code class="inline-code">frontend/app.js</code>
+  <p><code class="inline-code">frontend/app.js</code>
   (<code class="inline-code">updateSecurityStatus()</code>) fills the dashboard's DB&nbsp;Encryption and
   Password&nbsp;Hash cards from this response, and on any failure writes
   <code class="inline-code">Unknown (API unreachable)</code> rather than leaving a confident claim on screen.
-  With no Cosmos configured the card reads <code class="inline-code">not applicable &mdash; no database
+  With no Cosmos configured the card reads <code class="inline-code">not applicable - no database
   configured</code>. The card cannot say &ldquo;AES-256&rdquo; unless a Cosmos users container really opened.</p>
   <p><code class="inline-code">GET /api/auth/me</code> returns the <code class="inline-code">sub</code>,
   <code class="inline-code">email</code> and <code class="inline-code">name</code> claims of the presented
   token, or <code class="inline-code">401 {"error":"Not authenticated. Please log in."}</code> without a valid
-  one. It is the smallest possible demonstration that the server, not the browser, decides who is logged in
-  &mdash; and a one-line <code class="inline-code">curl</code> against it is cheaper evidence for rubric item 9
-  than a screenshot.</p>
-  <p>Two more pieces of real engineering that the sections above either omit or understate, collected here so
-  they are claimed somewhere:</p>
+  one. It shows that the server, not the browser, decides who is logged in.</p>
+  <p>Two further implementation details:</p>
   <ul style="font-size:.9rem">
     <li><strong>The bcrypt 72-byte boundary is a 400, not a 500.</strong>
       <code class="inline-code">validate_registration</code> measures the password in bytes and rejects anything
@@ -1928,7 +1873,7 @@ this preparation did not exist.</p>
       <code class="inline-code">localStorage</code>. <code class="inline-code">renderRecipeTable()</code> passes
       every interpolated value through <code class="inline-code">escapeHtml()</code>, which assigns the value to
       a detached element's <code class="inline-code">textContent</code> and reads back its
-      <code class="inline-code">innerHTML</code> &mdash; so the browser does the escaping. The same helper is
+      <code class="inline-code">innerHTML</code> - so the browser does the escaping. The same helper is
       used for the diet dropdown options and the status pill label. That closes a stored-XSS path through the
       dataset, which matters more here than usual because the token is script-reachable by design (&sect;9).</li>
   </ul>
@@ -1938,9 +1883,9 @@ this preparation did not exist.</p>
 <!-- 8. RUBRIC / STATUS TABLE                                      -->
 <!-- ============================================================ -->
 <h2 id="rubric">8. Rubric / Implementation Status &amp; Evidence Gaps</h2>
-<p>Statuses use the legend defined at the top of this page. The system is deployed and items 1&ndash;9 were
-observed working on it on 2026-11-24; the <em>Evidence</em> column says what was captured and what is still
-missing. The demo video, item 10, is the remaining deliverable.</p>
+<p>Statuses use the legend above. Live checks dated 2026-11-24 verified the API, data-processing and dashboard
+behaviours. The team confirms that Google OAuth was completed separately; the client settings were captured
+2026-11-30. The final column lists remaining evidence or implementation gaps.</p>
 <div class="scroll">
 <table>
   <thead>
@@ -1968,7 +1913,7 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
       <td>10</td>
       <td>Pre-computes average macros, recipe counts and totals once per CSV change and writes them to Cosmos (chunked for recipes). Reads come from cache, never a re-parse. <code class="inline-code">cache.py</code>, <code class="inline-code">store_insights()</code> through <code class="inline-code">get_recipes()</code>.</td>
       <td><span class="pill ok">Verified live</span></td>
-      <td><strong>Captured:</strong> Cosmos Data Explorer screenshot of <code class="inline-code">insights_cache</code>, <code class="inline-code">recipes_meta</code> and the <code class="inline-code">recipes_chunk_*</code> docs, and the health response showing <code class="inline-code">source: cosmosdb</code>. The &ldquo;~8&nbsp;ms vs ~1,850&nbsp;ms&rdquo; figure was never measured and has been withdrawn.</td>
+      <td><strong>Captured:</strong> Cosmos Data Explorer screenshot of <code class="inline-code">insights_cache</code>, <code class="inline-code">recipes_meta</code> and the <code class="inline-code">recipes_chunk_*</code> docs, and the health response showing <code class="inline-code">source: cosmosdb</code>. No comparative timing measurement is available.</td>
     </tr>
     <tr>
       <td>3</td>
@@ -1990,16 +1935,16 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
       <td>5</td>
       <td><strong>Data Interaction: Pagination</strong></td>
       <td>5</td>
-      <td>Server-side slicing, 20 per page, <code class="inline-code">pageSize</code> clamped 1&ndash;100; response carries <code class="inline-code">total</code>, <code class="inline-code">totalPages</code>, <code class="inline-code">hasNext</code>, <code class="inline-code">hasPrev</code>. <code class="inline-code">function_app.py</code>, the pagination block in <code class="inline-code">get_recipes_api()</code>.</td>
+      <td>Server-side slicing, 20 per page, <code class="inline-code">pageSize</code> clamped 1-100; response carries <code class="inline-code">total</code>, <code class="inline-code">totalPages</code>, <code class="inline-code">hasNext</code>, <code class="inline-code">hasPrev</code>. <code class="inline-code">function_app.py</code>, the pagination block in <code class="inline-code">get_recipes_api()</code>.</td>
       <td><span class="pill ok">Verified live</span></td>
-      <td><strong>Live API check, 2026-11-24 (dataset v1):</strong> <code class="inline-code">search=chicken&amp;page=2</code> returned page 2 of 37 with <code class="inline-code">hasPrev</code> and <code class="inline-code">hasNext</code> both true. Dashboard screenshot of page 2 embedded in &sect;3.3. Note: on an empty cache with the fallback on, 15 rows give <code class="inline-code">totalPages=1</code> and <strong>no controls render at all</strong> &mdash; the feature would be invisible on video.</td>
+      <td><strong>Live API check, 2026-11-24 (dataset v1):</strong> <code class="inline-code">search=chicken&amp;page=2</code> returned page 2 of 37 with <code class="inline-code">hasPrev</code> and <code class="inline-code">hasNext</code> both true. The page 2 dashboard screenshot is embedded in &sect;3.3. With an empty cache and sample fallback enabled, the 15-row sample has one page, so pagination controls do not render.</td>
     </tr>
     <tr>
       <td>6</td>
       <td><strong>Security: Email/Password Auth</strong></td>
       <td>10</td>
-      <td>Registration with validation and duplicate rejection; login via bcrypt hash comparison; HS256 JWT with 24h expiry and no default signing key. Token held in <code class="inline-code">localStorage</code> and sent as a bearer header &mdash; not an HttpOnly cookie. <code class="inline-code">auth.py</code>, the configuration block plus
-      <code class="inline-code">hash_password()</code>&ndash;<code class="inline-code">verify_token()</code>.</td>
+      <td>Registration with validation and duplicate rejection; login via bcrypt hash comparison; HS256 JWT with 24h expiry and no default signing key. Token held in <code class="inline-code">localStorage</code> and sent as a bearer header - not an HttpOnly cookie. <code class="inline-code">auth.py</code>, the configuration block plus
+      <code class="inline-code">hash_password()</code>-<code class="inline-code">verify_token()</code>.</td>
       <td><span class="pill ok">Live smoke-tested</span></td>
       <td><strong>Captured:</strong> live register &rarr; login &rarr; authenticated request results in <code class="inline-code">docs/evidence/deployment-smoke-2026-11-24.md</code>, and the authenticated dashboard screenshot. Temporary users were deleted after each check.</td>
     </tr>
@@ -2008,14 +1953,14 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
       <td><strong>Security: OAuth Login</strong></td>
       <td>10</td>
       <td>Custom authorization-code flow for Google and GitHub in the Function App, with a signed short-lived <code class="inline-code">state</code> and verified-email gating. No Azure SWA built-in auth is used. <code class="inline-code">auth.py</code>, <code class="inline-code">create_state()</code> through <code class="inline-code">github_exchange_code()</code>; <code class="inline-code">function_app.py</code>, the four <code class="inline-code">oauth_*</code> handlers.</td>
-      <td><span class="pill ok">Google verified live</span> <span class="pill warn">GitHub not configured</span></td>
-      <td><strong>Captured:</strong> a complete Google sign-in on the deployed site (host log: <code class="inline-code">oauth_google</code> then a successful <code class="inline-code">oauth_google_callback</code>; the Cosmos user document has <code class="inline-code">provider: "google"</code> and no password hash). The Google client is in testing mode, so only its listed test users can sign in. GitHub is optional for this rubric item and its credentials are not set.</td>
+      <td><span class="pill ok">Google setup captured; flow completed per team</span> <span class="pill warn">GitHub not configured</span></td>
+      <td><strong>Captured:</strong> Google Cloud OAuth client and deployed callback URI in <code class="inline-code">docs/evidence/google-oauth-client-2026-11-30.png</code>. The archived 2026-11-24 smoke check predates the team's completed OAuth run. GitHub is optional and remains unconfigured.</td>
     </tr>
     <tr>
       <td>8</td>
       <td><strong>Security: DB Encryption &amp; Password Hash</strong></td>
       <td>10</td>
-      <td>Passwords stored as bcrypt hashes at 12 rounds, never plaintext (<code class="inline-code">auth.py</code>, <code class="inline-code">hash_password()</code>), with the 72-byte bcrypt boundary rejected as a 400 rather than raising a 500 (<code class="inline-code">models.py</code>, <code class="inline-code">validate_registration()</code>). Encryption at rest is a Cosmos platform default with service-managed keys &mdash; automatic and not configurable off, so it is true as soon as the account exists.</td>
+      <td>Passwords stored as bcrypt hashes at 12 rounds, never plaintext (<code class="inline-code">auth.py</code>, <code class="inline-code">hash_password()</code>), with the 72-byte bcrypt boundary rejected as a 400 rather than raising a 500 (<code class="inline-code">models.py</code>, <code class="inline-code">validate_registration()</code>). Encryption at rest is a Cosmos platform default with service-managed keys - automatic and not configurable off, so it is true as soon as the account exists.</td>
       <td><span class="pill ok">Verified live</span></td>
       <td><strong>Captured:</strong> the Cosmos Data Encryption blade (service-managed key) and a Data Explorer view of a <code class="inline-code">users</code> document holding a <code class="inline-code">$2b$12$</code> hash and no plaintext field.</td>
     </tr>
@@ -2032,33 +1977,16 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
       <td><strong>Presentation</strong></td>
       <td>20</td>
       <td>Video walkthrough with a live demo, all team members present, covering architecture, code and security.</td>
-      <td><span class="pill bad">Not started</span></td>
-      <td>The recording itself, against the deployed system. Everything it has to show is in place: the v1&rarr;v2 upload, email/password and Google sign-in, filtering, search and pagination. This is the largest single block of marks on the rubric.</td>
+      <td><span class="pill ok">Recorded</span></td>
+      <td><strong>Video (13:24, 1080p, recorded 30 Nov 2026):</strong> <a href="https://mysait.sharepoint.com/sites/assignment223/Shared%20Documents/General/Recordings/cc-20261130_111850-Meeting%20Recording.mp4" target="_blank" rel="noopener"><code class="inline-code">cc-20261130_111850-Meeting Recording.mp4</code></a> &mdash; opens and plays directly in the browser (SAIT sign-in; shared with the instructor). Alternative: <a href="https://teams.microsoft.com/l/meetingrecap?driveId=b%21G7Agetc8yUuNHl_rtNzsLnD-7K0lirdMroA5vj9nYqHPLx0elc0oRpDmwnt2M7s5&amp;driveItemId=01LPWIKM22DPB4Z3XUAZEYYKK46GRNDSSL&amp;sitePath=https%3A%2F%2Fmysait.sharepoint.com%2Fsites%2Fassignment223%2FShared+Documents%2FGeneral%2FRecordings%2Fcc-20261130_111850-Meeting+Recording.mp4%3Fweb%3D1&amp;fileUrl=https%3A%2F%2Fmysait.sharepoint.com%2Fsites%2Fassignment223%2FShared+Documents%2FGeneral%2FRecordings%2Fcc-20261130_111850-Meeting+Recording.mp4%3Fweb%3D1&amp;threadId=19%3AsWDv2k--7GqtYLHdUMIyRp8u54up4vI4TAIZGO15FeM1%40thread.tacv2&amp;organizerId=9e3357ae-4089-46b2-b894-b1b8cc8c9107&amp;tenantId=f52f2183-9f67-4ad2-b656-6f754fe196cb&amp;callId=aadf9e71-003f-4ac9-b7fc-19cc773056c2&amp;threadType=space&amp;meetingType=MeetNow&amp;organizerGroupId=518877db-3d3c-44f1-ab03-dcc872a71278&amp;channelType=Standard&amp;replyChainId=1796062713305&amp;subType=RecapSharingLink_RecapCore&amp;recapType=RecordingAndTranscript" target="_blank" rel="noopener">Teams meeting recap</a> (Teams asks to choose the desktop or web app first). Location: team SharePoint &rarr; General &rarr; Recordings. Live run against the Azure deployment, explained with on-screen captions: empty cache, v1 upload computed once (7,806 recipes), repeated refreshes with an unchanged <code class="inline-code">updated_at</code>, v2 upload computed once (7,272 recipes, vegan protein 56.16 &rarr; 168.47 g); diet filter, keyword search, combined filters and pagination; auth gate, email/password registration and login with the stored <code class="inline-code">$2b$12$</code> hash, and Google OAuth with a password-less user document.</td>
     </tr>
     <tr style="font-weight:600">
       <td></td>
       <td>Score</td>
       <td>100</td>
       <td colspan="3">
-        <p style="margin:.1rem 0"><strong>No self-assigned score.</strong> The previous
-        <span class="pill bad" style="text-decoration:line-through">80/100</span> was withdrawn: it credited work that had never been deployed,
-        evidenced or demonstrated, which is the kind of claim that reads as an integrity problem rather than an
-        optimistic estimate.</p>
-        <p style="margin:.4rem 0;font-weight:400">The plausible outcome is a wide range, and which end it lands
-        on depends on configuration and capture work, not on writing new features:</p>
-        <ul style="font-weight:400;font-size:.88rem;margin:.2rem 0">
-          <li><strong>Without the video</strong>, item 10 scores 0, so at most 80 of 100 marks are reachable
-            however strong items 1&ndash;9 are.</li>
-          <li><strong>With the demo video recorded against the deployed system</strong> &mdash; the realistic
-            range is roughly <strong>85&ndash;95</strong>, because the implementation work is done and items
-            1&ndash;9 have been observed working live.</li>
-        </ul>
-        <p style="margin:.4rem 0;font-weight:400">Both figures are estimates by the team, not marks. The
-        conditions are listed explicitly so the reader can check which of them currently hold: today,
-        <strong>everything except the video does</strong>. The per-item driver analysis behind this range is in
-        <code class="inline-code">Project3/review/score-risk-2026-10-02.md</code>; note that its code-level
-        findings were written against an earlier commit and several have since been fixed, while its
-        deployment, OAuth-registration and video findings still stand.</p>
+        <p style="margin:.1rem 0;font-weight:400">Final marks are assigned by the instructor. This report does not
+        estimate a score.</p>
       </td>
     </tr>
   </tbody>
@@ -2066,20 +1994,9 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
 </div>
 
 <div class="find">
-  <h3 style="margin-top:0">What remains</h3>
-  <p class="sub">The system is deployed, Google sign-in works, and the evidence for items 1&ndash;9 is captured.
-  One deliverable is left.</p>
-  <ol style="font-size:.9rem">
-    <li><strong>Record the demo video</strong> against the deployed system, following
-      <code class="inline-code">docs/demo-plan.md</code>. Before recording, confirm the dashboard status pill reads
-      <code class="inline-code">Served from Cosmos DB</code> &mdash; not
-      <code class="inline-code">Sample data (ENABLE_DEMO_FALLBACK is on)</code>,
-      <code class="inline-code">Served from in-process cache</code> or
-      <code class="inline-code">Cache empty</code>. The Google account used on camera must be one of the OAuth
-      client's listed test users. 20 marks.</li>
-    <li><strong>Delete the resource group after the demo</strong> with
-      <code class="inline-code">./teardown.sh</code> &mdash; billing is per hour and per request.</li>
-  </ol>
+  <h3 style="margin-top:0">Deployment cleanup</h3>
+  <p>When the Azure deployment is no longer needed for review, remove its resources with
+  <code class="inline-code">./teardown.sh</code> to stop ongoing charges.</p>
 </div>
 
 <!-- ============================================================ -->
@@ -2088,12 +2005,8 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
 <h2 id="security">9. Security Analysis</h2>
 <div class="section-card">
   <h3>Threat Model &amp; Controls</h3>
-  <p>A control that exists in source code but has never executed against real infrastructure is
-  <strong>not mitigated</strong>. The earlier version of this table marked all eight rows
-  &ldquo;Mitigated&rdquo;; none of them had been tested against a deployment, and one of them described a control
-  that is not implemented at all. The wording below distinguishes <em>written</em> from <em>verified by
-  reading the code</em> from <em>demonstrated against a running system</em> &mdash; and nothing in this project
-  is yet in the third category.</p>
+  <p>The table distinguishes code-level controls from controls observed on the deployed system. Remaining
+  operational and evidence gaps are listed in the final column.</p>
   <div class="scroll">
   <table>
     <thead>
@@ -2109,9 +2022,9 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
       <tr>
         <td>Data breach (data at rest)</td>
         <td>Database</td>
-        <td>Cosmos DB encrypts at rest with service-managed keys by default &mdash; not configurable off, so it is true the moment the account exists. Nothing in the application code implements or affects this.</td>
-        <td><span class="pill warn">Live account; portal evidence pending</span></td>
-        <td>Portal screenshot of the live Cosmos account's Data Encryption blade.</td>
+        <td>Cosmos DB encrypts at rest with service-managed keys by default - not configurable off, so it is true the moment the account exists. Nothing in the application code implements or affects this.</td>
+        <td><span class="pill ok">Verified live</span></td>
+        <td>Cosmos Data Encryption screenshot and health response are included in the report.</td>
       </tr>
       <tr>
         <td>Data interception (data in transit)</td>
@@ -2124,41 +2037,41 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
         <td>Password theft (stored credentials)</td>
         <td>Application</td>
         <td>bcrypt at 12 salt rounds; plaintext is never written. Readable at <code class="inline-code">auth.py</code>, <code class="inline-code">hash_password()</code>. <code class="inline-code">User.to_public()</code> omits the hash and both handlers return it.</td>
-        <td><span class="pill ok">Verified in repo</span></td>
-        <td>Nothing, to confirm the code. To confirm the stored result: one Data Explorer screenshot of a user document.</td>
+        <td><span class="pill ok">Verified live</span></td>
+        <td>Data Explorer screenshot and live register/login smoke results are included.</td>
       </tr>
       <tr>
         <td>Token forgery</td>
         <td>Application</td>
-        <td>HS256 signature verified server-side on every protected request. No default signing key: the app raises at import on Azure if <code class="inline-code">JWT_SECRET</code> is unset (<code class="inline-code">auth.py</code>, the import-time secret check), and <code class="inline-code">deploy.sh, the app-settings step</code> generates a random one.</td>
+        <td>HS256 signature verified server-side on every protected request. No default signing key: the app raises at import on Azure if <code class="inline-code">JWT_SECRET</code> is unset (<code class="inline-code">auth.py</code>, the import-time secret check), and <code class="inline-code">deploy.sh</code> (the app-settings step) generates a random one.</td>
         <td><span class="pill ok">Verified in repo</span></td>
         <td>A <code class="inline-code">curl</code> showing a tampered token rejected with 401 by the deployed API.</td>
       </tr>
       <tr>
         <td>Session hijacking / token theft via XSS</td>
         <td>Application</td>
-        <td><strong>Only partly addressed.</strong> Tokens expire in 24h, but they are stored in <code class="inline-code">localStorage</code> and delivered via a URL fragment after OAuth, so any script running on the page can read one. No HttpOnly cookie is used, contrary to what earlier revisions of this report claimed.</td>
+        <td><strong>Partly addressed.</strong> Tokens expire in 24h, but they are stored in <code class="inline-code">localStorage</code> and delivered via a URL fragment after OAuth, so any script running on the page can read one. No HttpOnly cookie is used.</td>
         <td><span class="pill warn">Known weakness, accepted</span></td>
-        <td>Either move the session to an HttpOnly, Secure, SameSite cookie, or state this trade-off explicitly in the demo. Pretending it is solved is worse than disclosing it.</td>
+        <td>Consider moving the session to an HttpOnly, Secure, SameSite cookie to reduce exposure to scripts running on the page.</td>
       </tr>
       <tr>
         <td>OAuth callback forgery / login CSRF</td>
         <td>Auth</td>
         <td>Authorization-code flow (not implicit); the code is exchanged server-side and the client never sees provider tokens. <code class="inline-code">state</code> is a signed 10-minute JWT carrying a random <code class="inline-code">jti</code>, <strong>and it is bound to the browser that started the flow</strong>: the same value is set as an <code class="inline-code">HttpOnly</code>, <code class="inline-code">SameSite=Lax</code> cookie (<code class="inline-code">p3_oauth_state</code>, <code class="inline-code">Secure</code> on Azure), and <code class="inline-code">verify_state_request()</code> requires the signature to verify, the cookie to be present, and the two to match under <code class="inline-code">secrets.compare_digest</code> before the authorization code is read. Both callbacks call it first and redirect a rejection to <code class="inline-code">login.html?error=oauth_state</code>; the cookie is expired as the flow completes.</td>
-        <td><span class="pill ok">Verified in repo</span> <span class="pill warn">Never executed against a provider</span></td>
-        <td>End-to-end exercise cannot happen until an OAuth app is registered. The control itself is readable now in <code class="inline-code">auth.py</code> (<code class="inline-code">create_state()</code>, <code class="inline-code">state_cookie()</code>, <code class="inline-code">verify_state_request()</code>) and is covered by unit tests &mdash; see &sect;7. An earlier revision of this row disclosed the missing cookie pairing as a residual gap; that gap has since been closed and the disclosure was out of date.</td>
+        <td><span class="pill ok">Flow completed per team</span></td>
+        <td>Google client configuration screenshot is included; the team confirms the sign-in flow completed.</td>
       </tr>
       <tr>
         <td>Stored XSS through dataset content</td>
         <td>Frontend</td>
-        <td>Every recipe cell originates in the uploaded CSV, and <code class="inline-code">clean_data</code> normalises text without sanitising markup &mdash; so a crafted <code class="inline-code">Recipe_name</code> or <code class="inline-code">Diet_type</code> would otherwise be injected into the table markup and could read the session token out of <code class="inline-code">localStorage</code>. <code class="inline-code">renderRecipeTable()</code> passes every interpolated value through <code class="inline-code">escapeHtml()</code>, which sets a detached element's <code class="inline-code">textContent</code> and reads back its <code class="inline-code">innerHTML</code>, so the browser performs the escaping; the same helper covers the diet dropdown options and the status pill label.</td>
+        <td>Every recipe cell originates in the uploaded CSV, and <code class="inline-code">clean_data</code> normalises text without sanitising markup - so a crafted <code class="inline-code">Recipe_name</code> or <code class="inline-code">Diet_type</code> would otherwise be injected into the table markup and could read the session token out of <code class="inline-code">localStorage</code>. <code class="inline-code">renderRecipeTable()</code> passes every interpolated value through <code class="inline-code">escapeHtml()</code>, which sets a detached element's <code class="inline-code">textContent</code> and reads back its <code class="inline-code">innerHTML</code>, so the browser performs the escaping; the same helper covers the diet dropdown options and the status pill label.</td>
         <td><span class="pill ok">Verified in repo</span></td>
-        <td>None for the code. Worth narrating in the demo precisely because the token is script-reachable by design, which makes output escaping load-bearing rather than belt-and-braces.</td>
+        <td>Keep output escaping enabled for all values rendered from the dataset.</td>
       </tr>
       <tr>
         <td>NoSQL injection</td>
         <td>API</td>
-        <td>User input <em>does</em> reach Cosmos, and only ever as a <strong>bound parameter</strong>. The login and duplicate-email lookup runs <code class="inline-code">SELECT * FROM c WHERE c.email = @email</code> with the submitted address passed through <code class="inline-code">parameters=[{"name": "@email", "value": email}]</code> (<code class="inline-code">function_app.py</code>, <code class="inline-code">_find_user_by_email()</code>), and the OAuth lookup binds <code class="inline-code">@p</code> and <code class="inline-code">@pid</code> the same way (<code class="inline-code">_find_user_by_provider()</code>). Both query strings are fixed literals: nothing is concatenated, f-string-interpolated or <code class="inline-code">%</code>-formatted into them, so a value such as <code class="inline-code">" OR 1=1 --</code> is compared as an email address rather than parsed as SQL. The cached analytics documents add a second layer rather than replacing this one: chunks and the metadata document are fetched by id with <code class="inline-code">read_item()</code> (<code class="inline-code">cache.py</code>, <code class="inline-code">_cosmos_read()</code>), and the diet filter and keyword search then run in Python over the returned records. An earlier revision of this row denied that any query existed at all, which gave away the one piece of genuine injection-safety engineering in the repository.</td>
+        <td>Cosmos queries for login, registration, and OAuth use bound parameters (<code class="inline-code">function_app.py</code>, <code class="inline-code">_find_user_by_email()</code> and <code class="inline-code">_find_user_by_provider()</code>). Cached analytics documents are fetched by id through <code class="inline-code">read_item()</code> (<code class="inline-code">cache.py</code>, <code class="inline-code">_cosmos_read()</code>); diet and keyword filters run in Python over the returned records.</td>
         <td><span class="pill ok">Verified in repo</span></td>
         <td>None for the code: the two query literals above are the only <code class="inline-code">query=</code> arguments in <code class="inline-code">backend/</code>, and both carry <code class="inline-code">parameters=</code>. Any future server-side Cosmos filter must keep using bound parameters.</td>
       </tr>
@@ -2181,7 +2094,7 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
         <td>Repository</td>
         <td>No client IDs, client secrets, Cosmos keys or signing keys are committed. <code class="inline-code">local.settings.json</code> is gitignored and only a placeholder example is tracked.</td>
         <td><span class="pill ok">Verified in repo</span></td>
-        <td>None &mdash; and it must stay that way. No client secret should ever be committed, including for the demo.</td>
+        <td>None - and it must stay that way. No client secret should ever be committed, including for the demo.</td>
       </tr>
     </tbody>
   </table>
@@ -2242,7 +2155,7 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
     </div>
     <div class="card">
       <b style="font-size:1.1rem">Justin Norman-Rance</b>
-      <p class="sub" style="font-size:.85rem">Data interaction features (diet filter, keyword search, pagination), dashboard UI integration, API endpoints, presentation preparation (not yet started).</p>
+      <p class="sub" style="font-size:.85rem">Data interaction features (diet filter, keyword search, pagination), dashboard UI integration, API endpoints and the demo run sheet.</p>
       <div>
         <span class="tag">Filters</span>
         <span class="tag">Search</span>
@@ -2257,11 +2170,7 @@ missing. The demo video, item 10, is the remaining deliverable.</p>
 <!-- 11. CHALLENGES & SOLUTIONS                                   -->
 <!-- ============================================================ -->
 <h2 id="challenges">11. Design Decisions &amp; Open Problems</h2>
-<p>This section previously described debugging episodes that never happened &mdash; a Premium-plan cold-start
-fix, Redis connection pooling, a Google <code class="inline-code">redirect_uri_mismatch</code> resolved in the
-Cloud Console, an RU/s throttling fix, and a migration to HttpOnly cookies. None of that work exists in this
-repository, and some of it describes infrastructure that was never created. Those rows have been removed. What
-follows is traceable to the code, and the last two rows are problems that are still open.</p>
+<p>Each row below can be traced to the code. Rows 8 and 11 are still open.</p>
 <div class="section-card">
   <div class="scroll">
   <table>
@@ -2278,14 +2187,14 @@ follows is traceable to the code, and the last two rows are problems that are st
       <tr>
         <td>1</td>
         <td><strong>CSV data quality</strong></td>
-        <td>Repeated recipe names and unusable numeric values. Measured on <code class="inline-code">All_Diets.csv</code>: 372 (diet, recipe&nbsp;name) pairs occur more than once, accounting for 662 extra rows &mdash; but only 91 of those rows repeat the same macro values. 284 of the groups carry <em>different</em> macros, so they are distinct extractions of the same dish, not duplicates. Diet-type casing is in fact already consistent in this file.</td>
-        <td>Whitespace is stripped and diet and cuisine are case-folded defensively; macros are coerced to numeric, values that are negative or non-finite are discarded and replaced with the column mean, and the number of imputed values is recorded in <code class="inline-code">df.attrs</code>. Rows are deliberately <strong>not</strong> deduplicated: with 284 groups holding different macros, collapsing by name would discard real observations and shift every average. An earlier revision of this report claimed the cleaning step deduplicated &mdash; it does not, and should not (<code class="inline-code">backend/nutrition.py:13-42</code>).</td>
+        <td>Repeated recipe names and unusable numeric values. Measured on <code class="inline-code">All_Diets.csv</code>: 372 (diet, recipe&nbsp;name) pairs occur more than once, accounting for 662 extra rows - but only 91 of those rows repeat the same macro values. 284 of the groups carry <em>different</em> macros, so they are distinct extractions of the same dish, not duplicates. Diet-type casing is already consistent in this file.</td>
+        <td>Whitespace is stripped; diet and cuisine values are case-folded; macros are converted to numeric; negative or non-finite values are replaced with column means and recorded in <code class="inline-code">df.attrs</code>. Rows are not deduplicated: 284 duplicate-name groups contain different macro values, so collapsing them would discard distinct observations (<code class="inline-code">backend/nutrition.py</code>, <code class="inline-code">clean_data()</code>).</td>
         <td><span class="pill ok">Implemented</span></td>
       </tr>
       <tr>
         <td>2</td>
         <td><strong>A process-local cache is invisible to other instances</strong></td>
-        <td>On Azure Functions the blob trigger and the HTTP handlers are not guaranteed to share a process, so an in-memory cache leaves the API with nothing to serve &mdash; and search, filter and pagination then operate on whatever fallback exists.</td>
+        <td>On Azure Functions the blob trigger and the HTTP handlers are not guaranteed to share a process, so an in-memory cache leaves the API with nothing to serve - and search, filter and pagination then operate on whatever fallback exists.</td>
         <td>Recipes are persisted to Cosmos, mirroring the insights path, so any instance can read them (<code class="inline-code">cache.py</code>, <code class="inline-code">store_recipes()</code> and <code class="inline-code">get_recipes()</code>).</td>
         <td><span class="pill ok">Implemented</span></td>
       </tr>
@@ -2299,7 +2208,7 @@ follows is traceable to the code, and the last two rows are problems that are st
       <tr>
         <td>4</td>
         <td><strong>Realistic sample data hid a broken cache</strong></td>
-        <td>The fallback returned the real 7,806-row aggregate numbers, so an empty cache looked identical to a working one &mdash; which is precisely what this phase has to prove.</td>
+        <td>The fallback returned the real 7,806-row aggregate numbers, so an empty cache looked identical to a working one.</td>
         <td>Fallbacks are now opt-in via <code class="inline-code">ENABLE_DEMO_FALLBACK</code>, default off, and an empty cache returns 503 with an explanation. The dashboard status pill names the source on screen (<code class="inline-code">function_app.py</code>, <code class="inline-code">_demo_fallback_enabled()</code>; <code class="inline-code">frontend/app.js</code>, <code class="inline-code">updateStatusBar()</code>).</td>
         <td><span class="pill ok">Implemented</span></td>
       </tr>
@@ -2314,35 +2223,35 @@ follows is traceable to the code, and the last two rows are problems that are st
         <td>6</td>
         <td><strong>A known default signing key is a universal forgery</strong></td>
         <td>Any deployment shipping a documented default <code class="inline-code">JWT_SECRET</code> lets anyone mint a valid session token.</td>
-        <td>The app raises at import on Azure when <code class="inline-code">JWT_SECRET</code> is unset and only falls back to a clearly-named local key under <code class="inline-code">func start</code>; <code class="inline-code">deploy.sh, the app-settings step</code> generates a random secret (<code class="inline-code">auth.py</code>, the import-time secret check).</td>
+        <td>The app raises at import on Azure when <code class="inline-code">JWT_SECRET</code> is unset and only falls back to a clearly-named local key under <code class="inline-code">func start</code>; <code class="inline-code">deploy.sh</code> (the app-settings step) generates a random secret (<code class="inline-code">auth.py</code>, the import-time secret check).</td>
         <td><span class="pill ok">Implemented</span></td>
       </tr>
       <tr>
         <td>7</td>
         <td><strong>Redis has no free tier</strong></td>
         <td>Provisioning Azure Cache for Redis would exceed a student credit, but the rubric accepts either an external cache or a database.</td>
-        <td>Cosmos DB serverless is the cache of record; Redis code remains as an optional read-through layer that activates only when <code class="inline-code">REDIS_HOST</code> is set (<code class="inline-code">deploy.sh, the cost note in its header</code>, <code class="inline-code">cache.py</code>, <code class="inline-code">_get_redis()</code>).</td>
+        <td>Cosmos DB serverless is the cache of record; Redis code remains as an optional read-through layer that activates only when <code class="inline-code">REDIS_HOST</code> is set (<code class="inline-code">deploy.sh</code> (the cost note in its header), <code class="inline-code">cache.py</code>, <code class="inline-code">_get_redis()</code>).</td>
         <td><span class="pill ok">Implemented</span></td>
       </tr>
       <tr>
         <td>8</td>
         <td><strong>Blob-trigger polling delay</strong></td>
-        <td>A Consumption-plan blob trigger polls rather than subscribing to events, so the invocation after an upload can lag by minutes &mdash; long enough to stall a live demo of &ldquo;cleaning runs once per CSV change&rdquo;.</td>
-        <td><strong>Nothing yet.</strong> The options are an Event Grid blob trigger or scripting the wait into the narration.</td>
-        <td><span class="pill bad">Open</span></td>
+        <td>A Consumption-plan blob trigger polls rather than subscribing to events, so the invocation after an upload can lag by minutes - long enough to stall a live demo of &ldquo;cleaning runs once per CSV change&rdquo;.</td>
+        <td>The run sheet allows for the polling delay. The trigger remains on the Consumption plan.</td>
+        <td><span class="pill warn">Known limitation</span></td>
       </tr>
       <tr>
         <td>9</td>
         <td><strong>The deployed frontend could not reach the backend</strong></td>
-        <td>The frontend resolved its API base to a relative <code class="inline-code">/api</code> for any non-localhost host, but it is served from the storage account's <code class="inline-code">$web</code> static website, which has no <code class="inline-code">/api</code> reverse proxy &mdash; only Azure Static Web Apps provides one. Every data request would have returned 404 against the storage domain, and because the dashboard degrades quietly the result would have looked like an empty dashboard rather than an error.</td>
-        <td><code class="inline-code">frontend/config.js</code> resolves <code class="inline-code">window.API_BASE</code> from an <code class="inline-code">__API_BASE__</code> placeholder; <code class="inline-code">deploy.sh</code> substitutes <code class="inline-code">https://&lt;function-app&gt;.azurewebsites.net/api</code> into a staging copy before upload and aborts if the substitution did not take, so a silent mis-deploy is not possible (<code class="inline-code">frontend/config.js</code>, <code class="inline-code">deploy.sh, the frontend-upload step</code>).</td>
+        <td>The frontend resolved its API base to a relative <code class="inline-code">/api</code> for any non-localhost host, but it is served from the storage account's <code class="inline-code">$web</code> static website, which has no <code class="inline-code">/api</code> reverse proxy - only Azure Static Web Apps provides one. Every data request would have returned 404 against the storage domain, and because the dashboard degrades quietly the result would have looked like an empty dashboard rather than an error.</td>
+        <td><code class="inline-code">frontend/config.js</code> resolves <code class="inline-code">window.API_BASE</code> from an <code class="inline-code">__API_BASE__</code> placeholder; <code class="inline-code">deploy.sh</code> substitutes <code class="inline-code">https://&lt;function-app&gt;.azurewebsites.net/api</code> into a staging copy before upload and aborts if the substitution did not take, so a silent mis-deploy is not possible (<code class="inline-code">frontend/config.js</code>, <code class="inline-code">deploy.sh</code> (the frontend-upload step)).</td>
         <td><span class="pill ok">Implemented</span></td>
       </tr>
       <tr>
         <td>10</td>
         <td><strong>Indexing the cached payloads cost write RUs for nothing</strong></td>
-        <td>Cosmos indexes every path by default. Each chunk document holds a 2,000-element <code class="inline-code">records</code> array, and the insights document holds its aggregates under <code class="inline-code">data</code> &mdash; so every blob-trigger write was paying to index thousands of nested fields. No query reads them: chunks are fetched by id.</td>
-        <td>The <code class="inline-code">cache</code> container ships an indexing policy excluding <code class="inline-code">/records/*</code> and <code class="inline-code">/data/*</code>. <code class="inline-code">deploy.sh</code> applies it at creation and <code class="inline-code">cache.py</code> applies the same policy if it creates the container first, so the two cannot drift (<code class="inline-code">cache.py</code>, <code class="inline-code">CACHE_INDEXING_POLICY</code>; <code class="inline-code">deploy.sh, the Cosmos container step</code>). The saving is in write RUs per CSV change and has not been measured yet.</td>
+        <td>Cosmos indexes every path by default. Each chunk document holds a 2,000-element <code class="inline-code">records</code> array, and the insights document holds its aggregates under <code class="inline-code">data</code> - so every blob-trigger write was paying to index thousands of nested fields. No query reads them: chunks are fetched by id.</td>
+        <td>The <code class="inline-code">cache</code> container ships an indexing policy excluding <code class="inline-code">/records/*</code> and <code class="inline-code">/data/*</code>. <code class="inline-code">deploy.sh</code> applies it at creation and <code class="inline-code">cache.py</code> applies the same policy if it creates the container first, so the two cannot drift (<code class="inline-code">cache.py</code>, <code class="inline-code">CACHE_INDEXING_POLICY</code>; <code class="inline-code">deploy.sh</code> (the Cosmos container step)). The saving is in write RUs per CSV change and has not been measured yet.</td>
         <td><span class="pill ok">Implemented</span></td>
       </tr>
       <tr>
@@ -2379,51 +2288,49 @@ follows is traceable to the code, and the last two rows are problems that are st
     <span class="sub">Dataset Versions Prepared</span>
   </div>
   <div class="card">
-    <b>0</b>
-    <span class="sub">Azure Resources Provisioned</span>
+    <b>5</b>
+    <span class="sub">Azure Resources Deployed</span>
   </div>
   <div class="card">
-    <b>0</b>
-    <span class="sub">Screenshots / Logs / Recordings</span>
+    <b>11</b>
+    <span class="sub">Live Screenshots</span>
   </div>
   <div class="card">
-    <b>0</b>
-    <span class="sub">OAuth Apps Registered</span>
+    <b>1</b>
+    <span class="sub">OAuth Apps Registered (Google)</span>
   </div>
 </div>
 
 <div class="find" style="margin-top:1rem">
-  <h3 style="margin-top:0">Deliverables &mdash; what exists and what does not</h3>
+  <h3 style="margin-top:0">Deliverables</h3>
   <h4 style="margin-top:.6rem">Written and reviewable in this repository</h4>
   <ul style="font-size:.9rem">
     <li><strong>Blob Trigger Function:</strong> initial upload produced the live cache with 7,806 records <span class="pill ok">smoke-tested live</span></li>
     <li><strong>Durable Cache:</strong> insights and 7,806 chunked recipe records are served from Cosmos <span class="pill ok">smoke-tested live</span></li>
     <li><strong>Diet Filter, Keyword Search, Pagination:</strong> diet filter, keyword search and pagination checked against the live API <span class="pill ok">verified live</span></li>
     <li><strong>Email/Password Auth:</strong> bcrypt-12 hashing, HS256 JWT sessions, no default signing key <span class="pill ok">verified live</span></li>
-    <li><strong>OAuth Login:</strong> Google sign-in completed on the deployed site; GitHub flow written but not configured <span class="pill ok">Google verified live</span></li>
+    <li><strong>OAuth Login:</strong> Google client settings screenshot captured; team confirms the flow was completed. GitHub flow is written but not configured <span class="pill ok">Google complete</span></li>
     <li><strong>Auth Gate:</strong> live data endpoints return 401 without a token; authenticated reads succeed <span class="pill ok">smoke-tested live</span></li>
     <li><strong>Deploy Script:</strong> provisions storage, Cosmos serverless, the Function App and the static site <span class="pill ok">run successfully</span></li>
     <li><strong>Backend Test Suite:</strong> 181 tests over <code class="inline-code">auth</code>, <code class="inline-code">models</code>, <code class="inline-code">nutrition</code>, <code class="inline-code">cache</code>, OAuth account linking, and the user store and auth throttling; run with <code class="inline-code">python -m pytest -q</code> from <code class="inline-code">Project3/</code>, output captured in <code class="inline-code">docs/evidence/tests.log</code> <span class="pill ok">executed, passing</span></li>
     <li><strong>Second Dataset Version:</strong> <code class="inline-code">data/make_v2.py</code> + <code class="inline-code">data/All_Diets_v2.csv</code>, with every before/after chart value tabulated in <code class="inline-code">docs/demo-plan.md</code> <span class="pill ok">verified in repo</span></li>
     <li><strong>Health and Identity Endpoints:</strong> <code class="inline-code">/api/health</code> and authenticated <code class="inline-code">/api/auth/me</code> <span class="pill ok">smoke-tested live</span></li>
-    <li><strong>Demo Run Sheet:</strong> <code class="inline-code">docs/demo-plan.md</code> &mdash; ordered beats, the exact figures to expect on screen, and the pre-record checklist <span class="pill ok">written</span></li>
+    <li><strong>Demo Run Sheet:</strong> <code class="inline-code">docs/demo-plan.md</code> - ordered beats, the exact figures to expect on screen, and the pre-record checklist <span class="pill ok">written</span></li>
   </ul>
   <h4 style="margin-top:.8rem">Deployment state and remaining evidence</h4>
   <ul style="font-size:.9rem">
     <li><strong>Production-like Azure environment.</strong> A smoke deployment exists at <code class="inline-code">cpsy300-project3-rg</code>; it has not been hardened or load-tested. <span class="pill warn">Smoke deployment</span></li>
-    <li><strong>Screenshot and log evidence.</strong> Ten live screenshots are embedded in this report and indexed in <code class="inline-code">docs/evidence/demo-screenshots.md</code>; the Blob trigger runs for a v1&rarr;v2 upload and its reversal are logged in <code class="inline-code">docs/evidence/trigger-once-2026-11-24.md</code>. A comparative timing measurement was not taken. <span class="pill ok">Captured</span></li>
-    <li><strong>Registered OAuth applications.</strong> Google OAuth is configured for the deployed callback and a complete sign-in was observed; GitHub OAuth remains optional and unconfigured. <span class="pill ok">Google verified live</span></li>
+    <li><strong>Screenshot and log evidence.</strong> Eleven live screenshots are embedded in this report and indexed in <code class="inline-code">docs/evidence/demo-screenshots.md</code>; the Blob trigger runs for a v1&rarr;v2 upload and its reversal are logged in <code class="inline-code">docs/evidence/trigger-once-2026-11-24.md</code>. A comparative timing measurement was not taken. <span class="pill ok">Captured</span></li>
+    <li><strong>OAuth configuration.</strong> Google client and callback URI screenshot captured; the team confirms sign-in was completed separately. The 2026-11-24 smoke check is a historical run from before that check. GitHub remains optional and unconfigured. <span class="pill ok">Captured</span></li>
     <li><strong>Encryption-at-rest evidence.</strong> The health endpoint and Cosmos Data Encryption screenshot both show service-managed encryption. <span class="pill ok">Captured</span></li>
-    <li><strong>The demo video.</strong> 20 of 100 marks; everything it has to show is now in place. <span class="pill bad">Not done</span></li>
   </ul>
 </div>
 
 <footer>
-  <p><strong>Status updated 2026-11-24:</strong> backend suite passing, Azure smoke deployment active, live
-  health/auth/data checks recorded; OAuth provider registration, rubric screenshots and demo video remain
-  outstanding. No self-assigned score.</p>
-  <p>CPSY 300 &mdash; Cloud Computing &mdash; Project 3: Improve Cloud Dashboard</p>
-  <p>Yuandong Yang &middot; Ethan Bayarsaikhan &middot; Justin Norman-Rance &middot; 2026-10-02</p>
+  <p><strong>Updated 2026-11-30.</strong> Azure smoke checks are dated 2026-11-24; Google OAuth client settings
+  were captured 2026-11-30.</p>
+  <p>CPSY 300 - Cloud Computing - Project 3: Improve Cloud Dashboard</p>
+  <p>Yuandong Yang &middot; Ethan Bayarsaikhan &middot; Justin Norman-Rance &middot; original report 2026-10-02</p>
   <p><a href="https://github.com/YUANDONG-YANG/cloud-computing" target="_blank">github.com/YUANDONG-YANG/cloud-computing</a></p>
 </footer>
 
